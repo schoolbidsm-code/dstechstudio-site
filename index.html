@@ -1140,7 +1140,21 @@ $("dlApk").addEventListener("click",function(e){if(!authed()){e.preventDefault()
 $("gateClose").onclick=function(){$("gate").classList.remove("open");pendAction=null;};
 $("appX").onclick=function(){$("appPop").style.display="none";};
 $("appGo").onclick=function(){if(authed()){location.href="DStechStudio-v1.1.apk";}else{pendAction=null;openGate({title:"Login Required",sub:"Please log in to download the app"});}};
-var APP_POPUP_TIMES=[];
+  /* Guest gate: any click on buttons/links/images asks to login first */
+  (function(){
+    document.addEventListener("click",function(e){
+      if(authed())return;
+      var t=e.target.closest("a,button,img,input,select,textarea,label,[onclick]");
+      if(!t)return;
+      if(t.closest("#gate,#ptGate,#appPop,.navauth,.uchip"))return;
+      if(t.closest(".navlinks"))return;
+      if(t.closest("#fbFab,#fbPop"))return;
+      if(t.closest('[id*="imagelab"],[class*="imagelab"]'))return;
+      e.preventDefault();e.stopPropagation();
+      openGate({title:"Login Required",sub:"Please log in or create a free account to continue"});
+    },true);
+  })();
+var APP_POPUP_TIMES=["09:00","14:00","19:00"];
 (function(){if(!APP_POPUP_TIMES.length)return;var now=new Date(),key="appPop"+now.toDateString();var mins=now.getHours()*60+now.getMinutes();var win=null;APP_POPUP_TIMES.forEach(function(t){var q=t.split(":"),m=(+q[0])*60+(+q[1]);if(mins>=m&&mins<m+60)win=t;});if(!win)return;var shown=[];try{shown=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}if(shown.indexOf(win)>=0)return;shown.push(win);try{localStorage.setItem(key,JSON.stringify(shown))}catch(e){}$("appPop").style.display="flex";})();
 })();
 </script>
