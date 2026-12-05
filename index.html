@@ -920,7 +920,7 @@ $("btn-send").onclick=async()=>{
   if(!emailSent){
     try{
       await fetch("https://formsubmit.co/ajax/singhdivyansh9789@gmail.com",{method:"POST",headers:{"content-type":"application/json"},
-        body:JSON.stringify({_subject:"New project request "+reg,_template:"table",Registration:reg,Name:name,Gmail:email,Mobile:phone,Service:service,Budget:budget||"Not decided",Details:detail,Account:acct})});
+        body:JSON.stringify({_subject:"Nayi project request "+reg,_template:"table",Registration:"Reg no: "+reg,Naam:name,Gmail:email,Mobile:phone,Service:service,Budget:budget||"Abhi tak nahi",Detail:detail,Account:acct})});
     }catch(e){}
   }
   try{
