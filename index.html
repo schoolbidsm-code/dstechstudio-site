@@ -94,7 +94,7 @@ input,select,textarea{font-family:'Plus Jakarta Sans',sans-serif}
 .apstat span{color:var(--mut);font-size:12px}
 
 /* NAV */
-nav{position:sticky;top:0;z-index:50;background:rgba(5,7,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:none}
+nav{position:sticky;top:0;z-index:50;background:rgba(5,7,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .navin{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
 .navbrand{display:flex;align-items:center;gap:12px}
 .navbrand img{height:44px}
@@ -466,7 +466,7 @@ background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%
     <a href="#process">Process</a><a href="#iot">School &amp; IoT</a><a href="#gallery">Work</a><a href="#pricing">Pricing</a><a href="#phototools">Photo Tools</a><a href="#request">Request</a>
   </div>
   <div class="navright">
-    <div class="navauth" id="navauth" style="display:none"><a href="#" id="nv-login">Login</a><a href="#" id="nv-signup">Signup</a><a href="#" id="nv-register">Register</a></div>
+    <div class="navauth" id="navauth" style="display:none"><a href="#" id="nv-login">Login</a><a href="#" id="nv-register">Register</a></div>
     <div class="uchip" id="uchip" style="display:none"><span id="uchipName"></span><button id="btn-logout">Logout</button></div>
     <a href="#request" class="cta-sm">Get Started</a>
   </div>
@@ -1067,7 +1067,6 @@ function showImageLabPop(){var p=document.getElementById("plPop");if(p){p.style.
 .gal figure:hover{transform:translateY(-4px);box-shadow:0 26px 54px rgba(3,7,25,.5)}
 .gal figure:hover img{transform:scale(1.05)}
 .navauth a#nv-login{background:linear-gradient(135deg,#3b82f6,#6366f1);border:none;color:#fff;box-shadow:0 6px 18px rgba(59,130,246,.35)}
-.navauth a#nv-signup{background:linear-gradient(135deg,#f59e0b,#f43f5e);border:none;color:#fff;box-shadow:0 6px 18px rgba(244,63,94,.35)}
 .navauth a#nv-register{background:linear-gradient(135deg,#10b981,#0ea5e9);border:none;color:#fff;box-shadow:0 6px 18px rgba(16,185,129,.35)}
 .navauth a:hover{filter:brightness(1.12)}
 #fbCard{background:linear-gradient(165deg,#131a3d,#0b1027);border:1px solid rgba(129,140,248,.28);box-shadow:0 30px 80px rgba(0,0,0,.6)}
@@ -1080,7 +1079,7 @@ function showImageLabPop(){var p=document.getElementById("plPop");if(p){p.style.
 .fbsugg:hover{background:rgba(99,102,241,.18)}
 .fbsugg b{color:#a5b4fc;margin-right:6px}
 .fbnote{color:#6f7ca6;font-size:11.5px;margin-top:10px}
-@media(max-width:760px){.navauth{display:none!important}}
+@media(max-width:760px){.navauth a{font-size:12px;padding:6px 9px}}
 </style>
 <div id="fbFab">&#128172; Feedback</div>
 <div id="fbPop">
@@ -1135,7 +1134,6 @@ $("fbGo").onclick=async function(){
  }catch(e){msg.textContent="Network problem, please try again in a moment";msg.style.color="#d64545";}
 };
 $("nv-login").onclick=function(e){e.preventDefault();$("gate").classList.add("open");$("toLogin").click();};
-$("nv-signup").onclick=function(e){e.preventDefault();$("gate").classList.add("open");$("gtTitle").textContent="Create Your Account";$("gtSub").textContent="It takes less than a minute";$("toSignup").click();};
 $("nv-register").onclick=function(e){e.preventDefault();$("gate").classList.add("open");$("gtTitle").textContent="Register Free";$("gtSub").textContent="Your account is ready in under a minute";$("toSignup").click();};
 $("ptGateBtn").onclick=function(){pendAction=null;openGate({title:"Login Required",sub:"Please log in to use the photo tools"});};
 $("dlApk").addEventListener("click",function(e){if(!authed()){e.preventDefault();pendAction=null;openGate({title:"Login Required",sub:"Please log in to download the app"});}});
