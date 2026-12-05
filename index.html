@@ -1139,8 +1139,8 @@ $("fbGo").onclick=async function(){
   else{msg.textContent="Network problem, please try again in a moment";msg.style.color="#d64545";}
  }catch(e){msg.textContent="Network problem, please try again in a moment";msg.style.color="#d64545";}
 };
-$("nv-login").onclick=function(e){e.preventDefault();$("gate").classList.add("open");$("toLogin").click();};
-$("nv-register").onclick=function(e){e.preventDefault();$("gate").classList.add("open");$("gtTitle").textContent="Register Free";$("gtSub").textContent="Your account is ready in under a minute";$("toSignup").click();};
+$("nv-login").onclick=function(e){e.preventDefault();openGate();$("toLogin").click();};
+$("nv-register").onclick=function(e){e.preventDefault();openGate({title:"Register Free",sub:"Your account is ready in under a minute"});$("toSignup").click();};
 $("ptGateBtn").onclick=function(){pendAction=null;openGate({title:"Login Required",sub:"Please log in to use the photo tools"});};
 $("dlApk").addEventListener("click",function(e){if(!authed()){e.preventDefault();pendAction=null;openGate({title:"Login Required",sub:"Please log in to download the app"});}});
 $("gateClose").onclick=function(){$("gate").style.display="none";$("gate").classList.remove("open");pendAction=null;};
