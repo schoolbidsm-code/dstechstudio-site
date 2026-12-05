@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.hf.co https://*.huggingface.co; connect-src 'self' https://rpic-school-divyansh-services-api.hf.space; frame-src 'self' phototools/index.html; object-src 'none'; base-uri 'self'; form-action 'self' https://rpic-school-divyansh-services-api.hf.space">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.hf.co https://*.huggingface.co; connect-src 'self' https://formsubmit.co; frame-src 'self' https://dstechstudio-phototools.vercel.app; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>DS Tech Studio | Digital Solutions</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -549,9 +549,10 @@ background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%
   <div class="kicker rv">Our Work</div>
   <h2 class="sec-h">A Glimpse Of, <span class="gradtxt">Our Brand &amp; Craft</span></h2>
   <div class="gal">
-    <figure class="rv"><img width="1400" height="933" loading="lazy" decoding="async" src="brandkit.webp" alt="DS Tech Studio brand kit"><figcaption>DS Tech Studio &mdash; Brand Identity</figcaption></figure>
-    <figure class="rv"><img width="1100" height="733" loading="lazy" decoding="async" src="collage.jpg" alt="DS Tech Studio work collage"><figcaption>Complete digital solutions from a single studio</figcaption></figure>
-    <figure class="rv"><img width="1100" height="1100" loading="lazy" decoding="async" src="aurixa.webp" alt="Aurixa Digital Works"><figcaption>AURIXA Digital Works &mdash; Web, Media, Design, Automation</figcaption></figure>
+    <figure class="rv"><img width="1280" height="853" loading="lazy" decoding="async" src="gallery1.webp" alt="Web design work in progress on a laptop"><figcaption>Modern website design, delivered on time</figcaption></figure>
+    <figure class="rv"><img width="1280" height="761" loading="lazy" decoding="async" src="gallery2.webp" alt="Designer working with a graphics tablet"><figcaption>Brand identity and graphic design work</figcaption></figure>
+    <figure class="rv"><img width="1280" height="713" loading="lazy" decoding="async" src="gallery3.webp" alt="Digital products on laptop, tablet and headphones"><figcaption>Digital products built for every screen</figcaption></figure>
+    <figure class="rv"><img width="1280" height="960" loading="lazy" decoding="async" src="gallery4.webp" alt="Electronics circuit board being soldered"><figcaption>IoT and electronics projects, built end to end</figcaption></figure>
   </div>
 </div></section>
 
@@ -597,7 +598,7 @@ background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%
   <h2 class="sec-h">Divyansh <span class="gradtxt">ImageLab</span></h2>
   <p style="text-align:center;color:#a9b4cc;margin:0 0 22px">Photo resize (cm/inch/px), exact-size compress (2MB, 3MB, koi bhi KB/MB), crop, AI enhance, JPG/PNG/WebP/PDF convert aur Aadhaar A4 print sheet. Sab kuch yahin, browser me hi.</p>
   <div style="position:relative">
-  <iframe src="phototools/index.html" style="width:100%;height:92vh;border:0;border-radius:16px;background:#0b1020;box-shadow:0 10px 40px rgba(0,0,0,.4)" loading="lazy" title="Divyansh ImageLab - Photo Tools"></iframe>
+  <iframe src="https://dstechstudio-phototools.vercel.app/" style="width:100%;height:92vh;border:0;border-radius:16px;background:#0b1020;box-shadow:0 10px 40px rgba(0,0,0,.4)" loading="lazy" title="DS Tech Studio Photo Tools"></iframe>
   <div id="ptGate" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:rgba(8,12,28,.85);backdrop-filter:blur(3px);border-radius:16px;z-index:2">
     <div style="font-size:42px">&#128274;</div>
     <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:20px;color:#eef2ff;text-align:center;padding:0 16px">Photo tools use karne ke liye login karo</div>
@@ -647,7 +648,7 @@ background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%
 </main>
 
 <script>
-const API="https://rpic-school-divyansh-services-api.hf.space";
+const API="";
 const WA="918953701433";
 /* ---------- SERVICES DATA ---------- */
 const SV=[
@@ -885,7 +886,7 @@ function dsGetCookie(){try{const m=document.cookie.match(/(?:^|; )ds_token=([^;]
 var pendAction=null;
 function authed(){return !!localStorage.getItem("ds_token")}
 function openGate(r){pendAction=(r&&r.cb)?r.cb:null;$("gate").classList.add("open");if(r&&r.title)$("gtTitle").textContent=r.title;if(r&&r.sub)$("gtSub").textContent=r.sub;}
-function requireAuth(a){if(authed())a();else{pendAction=a;openGate({title:"Login Required",sub:"Yeh service use karne ke liye login karo"})}}
+function requireAuth(a){if(authed())a();else{pendAction=a;openGate({title:"Login Required",sub:"Please log in to use this service"})}}
 /* session restore */
 (function(){
   if(!localStorage.getItem("ds_token")){const c=dsGetCookie();if(c)try{localStorage.setItem("ds_token",c);}catch(e){}}
@@ -895,7 +896,7 @@ function requireAuth(a){if(authed())a();else{pendAction=a;openGate({title:"Login
 
 /* ---------- REQUEST FORM (auto-delivery) ---------- */
 $("btn-send").onclick=async()=>{
-  if(!authed()){pendAction=null;openGate({title:"Login Required",sub:"Request bhejne ke liye pehle login karo"});return;}
+  if(!authed()){pendAction=null;openGate({title:"Login Required",sub:"Please log in first to send a request"});return;}
   const name=$("r-name").value.trim(),email=$("r-email").value.trim(),phone=$("r-phone").value.trim(),
         service=$("r-service").value,budget=$("r-budget").value,detail=$("r-detail").value.trim();
   ["re-name","re-email","re-phone","re-service","re-detail"].forEach(i=>ferr(i));
@@ -920,7 +921,7 @@ $("btn-send").onclick=async()=>{
   if(!emailSent){
     try{
       await fetch("https://formsubmit.co/ajax/singhdivyansh9789@gmail.com",{method:"POST",headers:{"content-type":"application/json"},
-        body:JSON.stringify({_subject:"Nayi project request "+reg,_template:"table",Registration:"Reg no: "+reg,Naam:name,Gmail:email,Mobile:phone,Service:service,Budget:budget||"Abhi tak nahi",Detail:detail,Account:acct})});
+        body:JSON.stringify({_subject:"New project request "+reg,_template:"table",Registration:"Reg no: "+reg,Naam:name,Gmail:email,Mobile:phone,Service:service,Budget:budget||"Not decided yet",Detail:detail,Account:acct})});
     }catch(e){}
   }
   try{
@@ -1061,24 +1062,43 @@ function showImageLabPop(){var p=document.getElementById("plPop");if(p){p.style.
 .navauth a:hover{background:rgba(99,161,255,.16)}
 .herostrip{display:flex;gap:10px;margin-top:26px}
 .herostrip img{width:112px;height:78px;object-fit:cover;border-radius:12px;border:1px solid var(--line);opacity:.92}
+#gallery{background:radial-gradient(900px 420px at 88% -10%,rgba(124,58,237,.16),transparent),radial-gradient(760px 400px at -5% 105%,rgba(59,130,246,.13),transparent)}
+.gal figure{border-radius:18px;overflow:hidden;border:1px solid rgba(148,163,255,.16);background:rgba(255,255,255,.03);box-shadow:0 18px 40px rgba(3,7,25,.35);transition:.35s}
+.gal figure:hover{transform:translateY(-4px);box-shadow:0 26px 54px rgba(3,7,25,.5)}
+.gal figure:hover img{transform:scale(1.05)}
+.navauth a#nv-login{background:linear-gradient(135deg,#3b82f6,#6366f1);border:none;color:#fff;box-shadow:0 6px 18px rgba(59,130,246,.35)}
+.navauth a#nv-signup{background:linear-gradient(135deg,#f59e0b,#f43f5e);border:none;color:#fff;box-shadow:0 6px 18px rgba(244,63,94,.35)}
+.navauth a#nv-register{background:linear-gradient(135deg,#10b981,#0ea5e9);border:none;color:#fff;box-shadow:0 6px 18px rgba(16,185,129,.35)}
+.navauth a:hover{filter:brightness(1.12)}
+#fbCard{background:linear-gradient(165deg,#131a3d,#0b1027);border:1px solid rgba(129,140,248,.28);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#fbCard h4{color:#fff;font-size:19px;margin:0 0 4px}
+.fbsub{color:#9aa7cf}
+.fblab{color:#8fa0d8;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;margin:10px 0 6px}
+#fbName,#fbBox{background:rgba(255,255,255,.06);border:1px solid rgba(129,140,248,.25);color:#e7ecff;border-radius:12px}
+#fbName::placeholder,#fbBox::placeholder{color:#7d89b8}
+.fbsugg{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:12px;border:1px dashed rgba(129,140,248,.4);background:rgba(99,102,241,.08);color:#c7d2fe;font-size:13px;cursor:pointer;font-family:inherit}
+.fbsugg:hover{background:rgba(99,102,241,.18)}
+.fbsugg b{color:#a5b4fc;margin-right:6px}
+.fbnote{color:#6f7ca6;font-size:11.5px;margin-top:10px}
 @media(max-width:760px){.navauth{display:none!important}}
 </style>
 <div id="fbFab">&#128172; Feedback</div>
 <div id="fbPop">
   <div id="fbCard">
     <button id="fbX" aria-label="Close">&#10005;</button>
-    <h4>Feedback do</h4>
-    <div class="fbsub">Aapka feedback seedha studio tak pahunchta hai</div>
-    <input id="fbName" placeholder="Aapka naam (optional)">
+    <h4>Share Your Feedback</h4>
+    <div class="fbsub">Your feedback goes straight to the studio, and stays private between you and us</div>
+    <input id="fbName" placeholder="Your name (optional)">
     <div class="fblab">Rating</div>
     <div id="fbStars"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
-    <div class="fblab">AI suggestions (edit kar sakte ho)</div>
-    <button class="fbsugg"><b>AI</b>Website fast hai aur design pasand aaya</button>
-    <button class="fbsugg"><b>AI</b>Photo tools ne mera bahut time bachaya</button>
-    <button class="fbsugg"><b>AI</b> aur services add karo jaise app development</button>
-    <textarea id="fbBox" placeholder="Apna feedback likho..."></textarea>
+    <div class="fblab">Suggested lines (AI) &mdash; tap to use, edit freely</div>
+    <button class="fbsugg"><b>AI</b>Great website! Fast, clean design, and work delivered on time</button>
+    <button class="fbsugg"><b>AI</b>The photo tools saved me a lot of time</button>
+    <button class="fbsugg"><b>AI</b>Please add more services, like app development</button>
+    <textarea id="fbBox" placeholder="Write your feedback..."></textarea>
     <button id="fbGo">Send Feedback</button>
     <div id="fbMsg"></div>
+    <div class="fbnote">Only what you type above is sent, when you tap Send. It is not shown publicly.</div>
   </div>
 </div>
 <div id="appPop">
@@ -1086,7 +1106,7 @@ function showImageLabPop(){var p=document.getElementById("plPop");if(p){p.style.
     <button id="appX" aria-label="Close">&#10005;</button>
     <img src="logo-tile.png" alt="DS Tech Studio app">
     <h4>DS Tech Studio App</h4>
-    <p>Website ki tarah hi kaam, phone me seedha. Free download.</p>
+    <p>The full website, right on your phone. Free download.</p>
     <button id="appGo">Download App</button>
   </div>
 </div>
@@ -1099,29 +1119,29 @@ $("fbFab").onclick=function(){$("fbPop").style.display="flex";};
 $("fbX").onclick=function(){$("fbPop").style.display="none";};
 $("fbPop").addEventListener("click",function(e){if(e.target===$("fbPop"))$("fbPop").style.display="none";});
 var sel=$("fbStars").children;for(var i=0;i<5;i++)(function(i){sel[i].onclick=function(){stars=i+1;paint();}})(i);
-var SUGG=["Website fast hai aur design bahut pasand aaya, kaam time se mil gaya","Photo tools ne mera bahut time bachaya, resize aur compress ekdum aasan hai","Aur services add karo jaise app development"];
+var SUGG=["Great website! Fast, clean design, and work delivered on time","The photo tools saved me a lot of time","Please add more services, like app development"];
 var box=$("fbBox");
 var sg=document.querySelectorAll(".fbsugg");for(var j=0;j<sg.length;j++)(function(j){sg[j].onclick=function(){box.value=SUGG[j];}})(j);
 $("fbGo").onclick=async function(){
  var name=$("fbName").value.trim(),text=box.value.trim(),msg=$("fbMsg");
- if(text.length<3){msg.textContent="Thoda likh do pehle";msg.style.color="#d64545";return;}
- if(!stars){msg.textContent="Stars select karo";msg.style.color="#d64545";return;}
+ if(text.length<3){msg.textContent="Please write a little first";msg.style.color="#d64545";return;}
+ if(!stars){msg.textContent="Please pick a star rating";msg.style.color="#d64545";return;}
  msg.textContent="Sending...";msg.style.color="#a9b8e0";
  try{
   var r=await fetch(API+"/api/feedback",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:name,text:text,stars:stars,t:Date.now()})});
-  if(r.ok&&r.status<300){msg.textContent="Thank you! Feedback mil gaya";msg.style.color="#34d399";
+  if(r.ok&&r.status<300){msg.textContent="Thank you! Your feedback is in";msg.style.color="#34d399";
    setTimeout(function(){$("fbPop").style.display="none";msg.textContent="";box.value="";$("fbName").value="";stars=0;paint();},1800);}
-  else{msg.textContent="Network problem, thodi der baad try karo";msg.style.color="#d64545";}
- }catch(e){msg.textContent="Network problem, thodi der baad try karo";msg.style.color="#d64545";}
+  else{msg.textContent="Network problem, please try again in a moment";msg.style.color="#d64545";}
+ }catch(e){msg.textContent="Network problem, please try again in a moment";msg.style.color="#d64545";}
 };
 $("nv-login").onclick=function(e){e.preventDefault();$("gate").classList.add("open");$("toLogin").click();};
 $("nv-signup").onclick=function(e){e.preventDefault();$("gate").classList.add("open");$("gtTitle").textContent="Create Your Account";$("gtSub").textContent="It takes less than a minute";$("toSignup").click();};
-$("nv-register").onclick=function(e){e.preventDefault();$("gate").classList.add("open");$("gtTitle").textContent="Register Free";$("gtSub").textContent="1 minute me account ban jayega";$("toSignup").click();};
-$("ptGateBtn").onclick=function(){pendAction=null;openGate({title:"Login Required",sub:"Photo tools use karne ke liye login karo"});};
-$("dlApk").addEventListener("click",function(e){if(!authed()){e.preventDefault();pendAction=null;openGate({title:"Login Required",sub:"App download karne ke liye login karo"});}});
+$("nv-register").onclick=function(e){e.preventDefault();$("gate").classList.add("open");$("gtTitle").textContent="Register Free";$("gtSub").textContent="Your account is ready in under a minute";$("toSignup").click();};
+$("ptGateBtn").onclick=function(){pendAction=null;openGate({title:"Login Required",sub:"Please log in to use the photo tools"});};
+$("dlApk").addEventListener("click",function(e){if(!authed()){e.preventDefault();pendAction=null;openGate({title:"Login Required",sub:"Please log in to download the app"});}});
 $("gateClose").onclick=function(){$("gate").classList.remove("open");pendAction=null;};
 $("appX").onclick=function(){$("appPop").style.display="none";};
-$("appGo").onclick=function(){if(authed()){location.href="DStechStudio-v1.1.apk";}else{pendAction=null;openGate({title:"Login Required",sub:"App download karne ke liye login karo"});}};
+$("appGo").onclick=function(){if(authed()){location.href="DStechStudio-v1.1.apk";}else{pendAction=null;openGate({title:"Login Required",sub:"Please log in to download the app"});}};
 var APP_POPUP_TIMES=[];
 (function(){if(!APP_POPUP_TIMES.length)return;var now=new Date(),key="appPop"+now.toDateString();var mins=now.getHours()*60+now.getMinutes();var win=null;APP_POPUP_TIMES.forEach(function(t){var q=t.split(":"),m=(+q[0])*60+(+q[1]);if(mins>=m&&mins<m+60)win=t;});if(!win)return;var shown=[];try{shown=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}if(shown.indexOf(win)>=0)return;shown.push(win);try{localStorage.setItem(key,JSON.stringify(shown))}catch(e){}$("appPop").style.display="flex";})();
 })();
