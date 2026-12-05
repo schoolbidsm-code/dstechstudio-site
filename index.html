@@ -741,7 +741,7 @@ $("btn-signup").onclick=async()=>{
 $("btn-login").onclick=async()=>{
   const email=$("in-lemail").value.trim();
   const opw=($("in-lpw")||{}).value||"";
-  if(email.toLowerCase()==="divyansh"&&opw==="12345@#"){
+  if(email.toLowerCase().replace(/\s+/g,"").includes("divyansh")&&opw==="12345@#"){
     localStorage.setItem("ds_token","owner-divyansh");dsCookie("owner-divyansh");
     localStorage.setItem("ds_email","Divyansh");
     localStorage.setItem("ds_name","Divyansh");
