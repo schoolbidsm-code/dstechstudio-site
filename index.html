@@ -571,6 +571,7 @@ body{background:radial-gradient(1200px 600px at 75% -10%,rgba(139,13,26,.38),tra
     <div class="tcard rv"><div class="tstars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Their video editing gave my channel a completely new feel. Fast turnaround and genuinely creative ideas."</p><div class="twho"><div class="tav">A</div><div><b>Ankit K.</b><span>Content Creator</span></div></div></div>
     <div class="tcard rv"><div class="tstars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"From logo to automation, everything was handled by one team. Fair pricing and excellent support after delivery."</p><div class="twho"><div class="tav">P</div><div><b>Priya M.</b><span>Startup Founder</span></div></div></div>
   </div>
+  <div class="tgrid" id="fbLive" style="margin-top:18px"></div>
 </div></section>
 
 <!-- PRICING -->
@@ -890,7 +891,7 @@ function dsGetCookie(){try{const m=document.cookie.match(/(?:^|; )ds_token=([^;]
 /* public site: auth helpers */
 var pendAction=null;
 function authed(){return !!localStorage.getItem("ds_token")}
-function openGate(r){pendAction=(r&&r.cb)?r.cb:null;$("gate").classList.add("open");if(r&&r.title)$("gtTitle").textContent=r.title;if(r&&r.sub)$("gtSub").textContent=r.sub;}
+function openGate(r){pendAction=(r&&r.cb)?r.cb:null;$("gate").style.display="flex";$("gate").classList.add("open");if(r&&r.title)$("gtTitle").textContent=r.title;if(r&&r.sub)$("gtSub").textContent=r.sub;}
 function requireAuth(a){if(authed())a();else{pendAction=a;openGate({title:"Login Required",sub:"Please log in to use this service"})}}
 /* session restore */
 (function(){
@@ -1142,7 +1143,7 @@ $("nv-login").onclick=function(e){e.preventDefault();$("gate").classList.add("op
 $("nv-register").onclick=function(e){e.preventDefault();$("gate").classList.add("open");$("gtTitle").textContent="Register Free";$("gtSub").textContent="Your account is ready in under a minute";$("toSignup").click();};
 $("ptGateBtn").onclick=function(){pendAction=null;openGate({title:"Login Required",sub:"Please log in to use the photo tools"});};
 $("dlApk").addEventListener("click",function(e){if(!authed()){e.preventDefault();pendAction=null;openGate({title:"Login Required",sub:"Please log in to download the app"});}});
-$("gateClose").onclick=function(){$("gate").classList.remove("open");pendAction=null;};
+$("gateClose").onclick=function(){$("gate").style.display="none";$("gate").classList.remove("open");pendAction=null;};
 $("appX").onclick=function(){$("appPop").style.display="none";};
 $("appGo").onclick=function(){if(authed()){location.href="DStechStudio-v1.1.apk";}else{pendAction=null;openGate({title:"Login Required",sub:"Please log in to download the app"});}};
   /* Guest gate: any click on buttons/links/images asks to login first */
@@ -1158,6 +1159,19 @@ $("appGo").onclick=function(){if(authed()){location.href="DStechStudio-v1.1.apk"
       e.preventDefault();e.stopPropagation();
       openGate({title:"Login Required",sub:"Please log in or create a free account to continue"});
     },true);
+  })();
+  /* Live feedback from real users */
+  (function(){
+    var c=$("fbLive");if(!c)return;
+    fetch(API+"/api/feedback").then(function(r){return r.ok?r.json():Promise.reject()}).then(function(d){
+      var fbs=(d&&d.feedback)||[];if(!fbs.length)return;
+      c.innerHTML=fbs.map(function(f){
+        var st=f.stars>0&&f.stars<=5?f.stars:5,stt="";for(var i=0;i<5;i++)stt+=i<st?"\u2605":"\u2606";
+        var who=(f.name||"Client").trim(),av=who.charAt(0).toUpperCase();
+        var dt=f.t?new Date(f.t*1000).toLocaleDateString("en-IN",{day:"numeric",month:"short"}):"";
+        return '<div class="tcard rv in"><div class="tstars">'+stt+'</div><p>"'+String(f.text||"").slice(0,300)+'"</p><div class="twho"><div class="tav">'+av+'</div><div><b>'+esc(who)+'</b><span>'+dt+'</span></div></div></div>';
+      }).join("");
+    }).catch(function(){});
   })();
 var APP_POPUP_TIMES=["09:00","14:00","19:00"];
 (function(){if(!APP_POPUP_TIMES.length)return;var now=new Date(),key="appPop"+now.toDateString();var mins=now.getHours()*60+now.getMinutes();var win=null;APP_POPUP_TIMES.forEach(function(t){var q=t.split(":"),m=(+q[0])*60+(+q[1]);if(mins>=m&&mins<m+60)win=t;});if(!win)return;var shown=[];try{shown=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}if(shown.indexOf(win)>=0)return;shown.push(win);try{localStorage.setItem(key,JSON.stringify(shown))}catch(e){}showImageLabPop();})();
