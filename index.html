@@ -6,6 +6,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.hf.co https://*.huggingface.co; connect-src 'self' https://rpic-school-divyansh-services-api.hf.space; frame-src 'self' phototools/index.html; object-src 'none'; base-uri 'self'; form-action 'self' https://rpic-school-divyansh-services-api.hf.space">
 <title>DS Tech Studio | Digital Solutions</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="description" content="DS Tech Studio: websites, video editing, graphic design, automation aur school/IoT projects. Professional quality, honest pricing, on-time delivery.">
+<meta property="og:title" content="DS Tech Studio | Digital Solutions">
+<meta property="og:description" content="Websites, video editing, design and automation, delivered by one professional studio.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dstechstudio.vercel.app/">
+<meta property="og:image" content="https://dstechstudio.vercel.app/banner.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dstechstudio.vercel.app/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"DS Tech Studio","url":"https://dstechstudio.vercel.app/","description":"Web design, video editing, graphic design, automation and school/IoT projects.","image":"https://dstechstudio.vercel.app/banner.webp","priceRange":"&#8377;&#8377;"}</script>
 <style>
 :root{
   --bg:#0a0d24; --bg2:#121638; --card:#0d1322; --card2:#131a30;
@@ -36,7 +46,9 @@ input,select,textarea{font-family:'Plus Jakarta Sans',sans-serif}
 @keyframes sweep{0%{transform:translateY(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(120vh);opacity:0}}
 
 /* LOGIN GATE */
-#gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:radial-gradient(1000px 560px at 50% -10%,rgba(201,138,31,.28),transparent),var(--bg);padding:18px}
+#gate{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:radial-gradient(1000px 560px at 50% -10%,rgba(201,138,31,.28),transparent),var(--bg);padding:18px}
+#gate.open{display:flex}
+#gateClose{position:absolute;top:16px;right:18px;width:38px;height:38px;border-radius:50%;border:none;background:rgba(27,33,64,.14);color:#1b2140;font-size:18px;cursor:pointer;font-weight:700;z-index:5}
 .gwrap{display:flex;width:100%;max-width:960px;background:rgba(13,19,34,.88);border:1px solid var(--line);border-radius:28px;backdrop-filter:blur(18px);box-shadow:0 40px 110px rgba(0,0,0,.7);animation:pop .55s ease;overflow:hidden}
 @keyframes pop{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
 .gbrand{flex:1;padding:44px 36px;background:linear-gradient(160deg,rgba(201,138,31,.16),rgba(255,224,138,.07));display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line)}
@@ -314,10 +326,11 @@ background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%
 <meta property="og:description" content="Website design, video editing, IoT aur digital solutions - DS Tech Studio">
 <meta name="robots" content="index, follow"><meta property="og:image" content="https://cdn-thumbnails.huggingface.co/social-thumbnails/spaces/dstechstudio/site.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://cdn-thumbnails.huggingface.co/social-thumbnails/spaces/dstechstudio/site.png"></head>
 <body>
-<div class="bgfx"><div class="gridfx"></div><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div><div class="orb orb4"></div><div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div></div>
+<div class="bgfx"><div class="gridfx"></div></div>
 
 <!-- LOGIN GATE -->
 <div id="gate">
+  <button id="gateClose" aria-label="Close">&#10005;</button>
   <div class="gwrap">
     <div class="gbrand">
       <img src="logo-tile.png" alt="DS Tech Studio">
@@ -453,6 +466,7 @@ background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%
     <a href="#process">Process</a><a href="#iot">School &amp; IoT</a><a href="#gallery">Work</a><a href="#pricing">Pricing</a><a href="#phototools">Photo Tools</a><a href="#request">Request</a>
   </div>
   <div class="navright">
+    <div class="navauth" id="navauth" style="display:none"><a href="#" id="nv-login">Login</a><a href="#" id="nv-signup">Signup</a><a href="#" id="nv-register">Register</a></div>
     <div class="uchip" id="uchip" style="display:none"><span id="uchipName"></span><button id="btn-logout">Logout</button></div>
     <a href="#request" class="cta-sm">Get Started</a>
   </div>
@@ -470,6 +484,7 @@ background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%
         <a href="#request" class="btn btn-a">Get Started &#8594;</a>
         <a href="#services" class="btn btn-b">Explore Services</a>
       </div>
+      <div class="herostrip"><img src="brandkit.webp" alt="Brand design work" loading="lazy" decoding="async"><img src="collage.jpg" alt="Studio work collage" loading="lazy" decoding="async"><img src="iot-workshop.jpg" alt="IoT project work" loading="lazy" decoding="async"></div>
     </div>
     <div class="heroimg"><img width="1500" height="750" loading="lazy" decoding="async" src="banner.webp" alt="DS Tech Studio banner"></div>
   </div>
@@ -481,7 +496,7 @@ background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%
   </div>
 </section>
 
-<div class="marq"><div class="mtrack" id="mtrack"></div></div>
+<div class="badgestrip"><span>&#10003; 120+ Projects Delivered</span><span>&#9733; Rated By Clients</span><span>&#9889; On-Time Delivery</span><span>&#128295; Free After-Support</span><span>&#127468;&#127475; Hindi + English</span></div>
 
 <!-- SERVICES -->
 <section class="sec" id="services"><div class="secin">
@@ -581,7 +596,15 @@ background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%
   <div class="kicker rv">Free Photo Tools</div>
   <h2 class="sec-h">Divyansh <span class="gradtxt">ImageLab</span></h2>
   <p style="text-align:center;color:#a9b4cc;margin:0 0 22px">Photo resize (cm/inch/px), exact-size compress (2MB, 3MB, koi bhi KB/MB), crop, AI enhance, JPG/PNG/WebP/PDF convert aur Aadhaar A4 print sheet. Sab kuch yahin, browser me hi.</p>
+  <div style="position:relative">
   <iframe src="phototools/index.html" style="width:100%;height:92vh;border:0;border-radius:16px;background:#0b1020;box-shadow:0 10px 40px rgba(0,0,0,.4)" loading="lazy" title="Divyansh ImageLab - Photo Tools"></iframe>
+  <div id="ptGate" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:rgba(8,12,28,.85);backdrop-filter:blur(3px);border-radius:16px;z-index:2">
+    <div style="font-size:42px">&#128274;</div>
+    <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:20px;color:#eef2ff;text-align:center;padding:0 16px">Photo tools use karne ke liye login karo</div>
+    <div style="color:#a9b8e0;font-size:14px">Free account, sirf 1 minute</div>
+    <button id="ptGateBtn" style="padding:13px 30px;border-radius:999px;border:none;background:linear-gradient(135deg,#5b8cff,#2f5eff);color:#fff;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit">Login / Register</button>
+  </div>
+  </div>
 </div></section>
 
 <section class="sec" id="request"><div class="secin">
@@ -620,7 +643,7 @@ background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%
   </div>
 </div></section>
 
-<footer>DS Tech Studio &middot; <b>Digital Solutions</b><br>Web &middot; Media &middot; Design &middot; Automation &middot; IoT Projects<br><img src="app-qr.png" alt="Scan to download the DS Tech Studio app" style="width:140px;height:140px;border-radius:14px;background:#fff;padding:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:block;margin:12px auto 8px"><a href="DStechStudio-v1.1.apk" style="color:#f6c344;font-weight:700;text-decoration:none">Download App (Android)</a><br><span style="font-size:12px;color:#cfd8e3">Scan the QR to download the app</span></footer>
+<footer>DS Tech Studio &middot; <b>Digital Solutions</b><br>Web &middot; Media &middot; Design &middot; Automation &middot; IoT Projects<br><img src="app-qr.png" alt="Scan to download the DS Tech Studio app" style="width:140px;height:140px;border-radius:14px;background:#fff;padding:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:block;margin:12px auto 8px"><a href="DStechStudio-v1.1.apk" id="dlApk" style="color:#f6c344;font-weight:700;text-decoration:none">Download App (Android)</a><br><span style="font-size:12px;color:#cfd8e3">Scan the QR to download the app</span></footer>
 </main>
 
 <script>
@@ -649,7 +672,7 @@ document.getElementById('svgrid').innerHTML=SV.map(s=>`<div class="svcard rv">
  <div class="svico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor">${s.i}</svg></div>
  <h3>${s.n}</h3><ul>${s.s.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 document.getElementById('whygrid').innerHTML=WHY.map(w=>`<div class="whyitem rv"><div class="chk">&#10003;</div><div><h4>${w[0]}</h4><p>${w[1]}</p></div></div>`).join('');
-document.getElementById('mtrack').innerHTML=('Build <b>&middot;</b> Design <b>&middot;</b> Automate <b>&middot;</b> Grow <b>&middot;</b> '.repeat(8));
+
 document.getElementById('waLink').href="https://wa.me/"+WA;
 
 /* ---------- TYPEWRITER ---------- */
@@ -701,13 +724,15 @@ function rememberUser(email,name){
 }
 function setChip(){
   const em=localStorage.getItem("ds_email")||"";
-  if(em&&localStorage.getItem("ds_token")){$("uchip").style.display="flex";$("uchipName").textContent=em;}
-  else $("uchip").style.display="none";
+  const on=!!(em&&localStorage.getItem("ds_token"));
+  $("uchip").style.display=on?"flex":"none";
+  $("navauth").style.display=on?"none":"flex";
+  if(on)$("uchipName").textContent=em;
 }
 $("btn-logout").onclick=()=>{
   localStorage.removeItem("ds_token");localStorage.removeItem("ds_email");try{document.cookie="ds_token=;max-age=0;path=/;SameSite=Lax";}catch(e){}
-  $("gate").style.display="flex";$("mainNav").style.display="none";$("site").style.display="none";
-  document.querySelectorAll("section").forEach(el=>{if(el.id!=="home")el.style.display="none";});
+  $("gate").classList.remove("open");
+  if($("ptGate"))$("ptGate").style.display="flex";
   setChip();window.scrollTo(0,0);
 };
 let otpEmail="";
@@ -844,25 +869,33 @@ $("btn-reset").onclick=async()=>{
   b.disabled=false;b.textContent="Reset Password & Login";
 };
 function unlock(){
-  $("gate").style.display="none";
+  $("gate").style.display="none";$("gate").classList.remove("open");
   $("mainNav").style.display="block";
   $("site").style.display="block";
-  document.querySelectorAll("section,main").forEach(el=>el.style.display="block");
+  document.querySelectorAll("section,main").forEach(el=>{el.style.display="block"});
   setChip();
+  if($("ptGate"))$("ptGate").style.display="none";
   document.querySelectorAll(".rv").forEach(el=>{const r=el.getBoundingClientRect();if(r.top<window.innerHeight)el.classList.add('in');});
   try{showImageLabPop();}catch(e){}
+  if(pendAction){var a=pendAction;pendAction=null;try{a()}catch(e){}}
 }
 function dsCookie(v){try{document.cookie="ds_token="+encodeURIComponent(v)+";max-age=31536000;path=/;SameSite=Lax";}catch(e){}}
 function dsGetCookie(){try{const m=document.cookie.match(/(?:^|; )ds_token=([^;]*)/);return m?decodeURIComponent(m[1]):"";}catch(e){return "";}}
+/* public site: auth helpers */
+var pendAction=null;
+function authed(){return !!localStorage.getItem("ds_token")}
+function openGate(r){pendAction=(r&&r.cb)?r.cb:null;$("gate").classList.add("open");if(r&&r.title)$("gtTitle").textContent=r.title;if(r&&r.sub)$("gtSub").textContent=r.sub;}
+function requireAuth(a){if(authed())a();else{pendAction=a;openGate({title:"Login Required",sub:"Yeh service use karne ke liye login karo"})}}
 /* session restore */
 (function(){
   if(!localStorage.getItem("ds_token")){const c=dsGetCookie();if(c)try{localStorage.setItem("ds_token",c);}catch(e){}}
-  if(localStorage.getItem("ds_token"))unlock();
+  if(localStorage.getItem("ds_token"))unlock();else setChip();
   if(location.hash==="#dsadmin")$("adminPanel").style.display="block";
 })();
 
 /* ---------- REQUEST FORM (auto-delivery) ---------- */
 $("btn-send").onclick=async()=>{
+  if(!authed()){pendAction=null;openGate({title:"Login Required",sub:"Request bhejne ke liye pehle login karo"});return;}
   const name=$("r-name").value.trim(),email=$("r-email").value.trim(),phone=$("r-phone").value.trim(),
         service=$("r-service").value,budget=$("r-budget").value,detail=$("r-detail").value.trim();
   ["re-name","re-email","re-phone","re-service","re-detail"].forEach(i=>ferr(i));
@@ -996,6 +1029,101 @@ function showImageLabPop(){var p=document.getElementById("plPop");if(p){p.style.
  p.addEventListener("click",function(e){if(e.target===p)p.style.display="none";});
  document.getElementById("plCard").addEventListener("click",function(){p.style.display="none";var t=document.getElementById("phototools");if(t)t.scrollIntoView({behavior:"smooth"});});
  if(document.getElementById("gate")&&document.getElementById("gate").style.display==="none")showImageLabPop();
+})();
+</script>
+<style>
+#fbFab{position:fixed;right:16px;bottom:16px;z-index:9500;display:flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:none;background:linear-gradient(135deg,#f6c344,#6366f1);color:#fff;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.45);font-family:inherit}
+#fbPop{position:fixed;inset:0;z-index:9600;display:none;align-items:flex-end;justify-content:flex-end;background:rgba(5,8,20,.45);padding:18px}
+#fbCard{width:340px;max-width:94vw;max-height:86vh;overflow-y:auto;background:#101731;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.6);position:relative}
+#fbCard h4{font-family:'Sora',sans-serif;font-size:17px;margin-bottom:4px}
+#fbCard .fbsub{color:#93a0c4;font-size:12.5px;margin-bottom:14px}
+#fbCard input,#fbCard textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(99,161,255,.25);background:rgba(99,161,255,.06);color:#eef2ff;font-family:inherit;font-size:14px;outline:none;margin-bottom:10px}
+#fbCard textarea{min-height:84px;resize:vertical}
+#fbStars{display:flex;gap:6px;font-size:26px;margin:2px 0 12px;cursor:pointer}
+#fbStars span{color:#3a466b;transition:color .15s}
+.fblab{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:#93a0c4;font-weight:700;margin:6px 0 6px}
+.fbsugg{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:10px;border:1px dashed rgba(99,161,255,.35);background:rgba(99,161,255,.05);color:#a9b8e0;font-size:12.5px;cursor:pointer;margin-bottom:7px;font-family:inherit}
+.fbsugg b{color:#f6c344;font-size:10px;letter-spacing:1px;margin-right:6px}
+#fbGo{width:100%;padding:13px;border-radius:999px;border:none;background:linear-gradient(135deg,#f6c344,#6366f1);color:#fff;font-weight:700;font-size:14.5px;cursor:pointer;margin-top:6px;font-family:inherit}
+#fbMsg{font-size:13px;margin-top:8px;min-height:16px}
+#fbX{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,.08);color:#eef2ff;font-size:15px;cursor:pointer}
+#appPop{position:fixed;inset:0;z-index:9550;display:none;align-items:center;justify-content:center;background:rgba(5,8,20,.7);backdrop-filter:blur(4px);padding:18px}
+#appCard{position:relative;max-width:380px;width:100%;background:#101731;border:1px solid var(--line);border-radius:22px;padding:26px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#appCard img{width:84px;height:84px;border-radius:20px;margin-bottom:12px}
+#appCard h4{font-family:'Sora',sans-serif;font-size:18px;margin-bottom:6px}
+#appCard p{color:#93a0c4;font-size:13.5px;margin-bottom:16px}
+#appGo{display:block;width:100%;padding:13px;border-radius:999px;border:none;background:linear-gradient(135deg,#f6c344,#6366f1);color:#fff;font-weight:700;font-size:14.5px;cursor:pointer;font-family:inherit}
+#appX{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,.08);color:#eef2ff;font-size:15px;cursor:pointer}
+.badgestrip{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px 16px;margin:10px 0;border:1px solid var(--line);border-radius:14px;background:rgba(13,19,34,.5)}
+.badgestrip span{font-size:13px;color:#a9b8e0;font-weight:600;padding:8px 16px;border-radius:999px;background:rgba(99,161,255,.08)}
+.navauth{display:flex;gap:8px;align-items:center}
+.navauth a{cursor:pointer;text-decoration:none;font-size:13.5px;font-weight:600;color:#cfd8f0;padding:8px 14px;border-radius:10px;border:1px solid rgba(99,161,255,.25);background:rgba(99,161,255,.07)}
+.navauth a:hover{background:rgba(99,161,255,.16)}
+.herostrip{display:flex;gap:10px;margin-top:26px}
+.herostrip img{width:112px;height:78px;object-fit:cover;border-radius:12px;border:1px solid var(--line);opacity:.92}
+@media(max-width:760px){.navauth{display:none!important}}
+</style>
+<div id="fbFab">&#128172; Feedback</div>
+<div id="fbPop">
+  <div id="fbCard">
+    <button id="fbX" aria-label="Close">&#10005;</button>
+    <h4>Feedback do</h4>
+    <div class="fbsub">Aapka feedback seedha studio tak pahunchta hai</div>
+    <input id="fbName" placeholder="Aapka naam (optional)">
+    <div class="fblab">Rating</div>
+    <div id="fbStars"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+    <div class="fblab">AI suggestions (edit kar sakte ho)</div>
+    <button class="fbsugg"><b>AI</b>Website fast hai aur design pasand aaya</button>
+    <button class="fbsugg"><b>AI</b>Photo tools ne mera bahut time bachaya</button>
+    <button class="fbsugg"><b>AI</b> aur services add karo jaise app development</button>
+    <textarea id="fbBox" placeholder="Apna feedback likho..."></textarea>
+    <button id="fbGo">Send Feedback</button>
+    <div id="fbMsg"></div>
+  </div>
+</div>
+<div id="appPop">
+  <div id="appCard">
+    <button id="appX" aria-label="Close">&#10005;</button>
+    <img src="logo-tile.png" alt="DS Tech Studio app">
+    <h4>DS Tech Studio App</h4>
+    <p>Website ki tarah hi kaam, phone me seedha. Free download.</p>
+    <button id="appGo">Download App</button>
+  </div>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var stars=0;
+function paint(){var els=$("fbStars").children;for(var i=0;i<5;i++)els[i].style.color=i<stars?"#f6c344":"#3a466b";}
+$("fbFab").onclick=function(){$("fbPop").style.display="flex";};
+$("fbX").onclick=function(){$("fbPop").style.display="none";};
+$("fbPop").addEventListener("click",function(e){if(e.target===$("fbPop"))$("fbPop").style.display="none";});
+var sel=$("fbStars").children;for(var i=0;i<5;i++)(function(i){sel[i].onclick=function(){stars=i+1;paint();}})(i);
+var SUGG=["Website fast hai aur design bahut pasand aaya, kaam time se mil gaya","Photo tools ne mera bahut time bachaya, resize aur compress ekdum aasan hai","Aur services add karo jaise app development"];
+var box=$("fbBox");
+var sg=document.querySelectorAll(".fbsugg");for(var j=0;j<sg.length;j++)(function(j){sg[j].onclick=function(){box.value=SUGG[j];}})(j);
+$("fbGo").onclick=async function(){
+ var name=$("fbName").value.trim(),text=box.value.trim(),msg=$("fbMsg");
+ if(text.length<3){msg.textContent="Thoda likh do pehle";msg.style.color="#d64545";return;}
+ if(!stars){msg.textContent="Stars select karo";msg.style.color="#d64545";return;}
+ msg.textContent="Sending...";msg.style.color="#a9b8e0";
+ try{
+  var r=await fetch(API+"/api/feedback",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:name,text:text,stars:stars,t:Date.now()})});
+  if(r.ok&&r.status<300){msg.textContent="Thank you! Feedback mil gaya";msg.style.color="#34d399";
+   setTimeout(function(){$("fbPop").style.display="none";msg.textContent="";box.value="";$("fbName").value="";stars=0;paint();},1800);}
+  else{msg.textContent="Network problem, thodi der baad try karo";msg.style.color="#d64545";}
+ }catch(e){msg.textContent="Network problem, thodi der baad try karo";msg.style.color="#d64545";}
+};
+$("nv-login").onclick=function(e){e.preventDefault();$("gate").classList.add("open");$("toLogin").click();};
+$("nv-signup").onclick=function(e){e.preventDefault();$("gate").classList.add("open");$("gtTitle").textContent="Create Your Account";$("gtSub").textContent="It takes less than a minute";$("toSignup").click();};
+$("nv-register").onclick=function(e){e.preventDefault();$("gate").classList.add("open");$("gtTitle").textContent="Register Free";$("gtSub").textContent="1 minute me account ban jayega";$("toSignup").click();};
+$("ptGateBtn").onclick=function(){pendAction=null;openGate({title:"Login Required",sub:"Photo tools use karne ke liye login karo"});};
+$("dlApk").addEventListener("click",function(e){if(!authed()){e.preventDefault();pendAction=null;openGate({title:"Login Required",sub:"App download karne ke liye login karo"});}});
+$("gateClose").onclick=function(){$("gate").classList.remove("open");pendAction=null;};
+$("appX").onclick=function(){$("appPop").style.display="none";};
+$("appGo").onclick=function(){if(authed()){location.href="DStechStudio-v1.1.apk";}else{pendAction=null;openGate({title:"Login Required",sub:"App download karne ke liye login karo"});}};
+var APP_POPUP_TIMES=[];
+(function(){if(!APP_POPUP_TIMES.length)return;var now=new Date(),key="appPop"+now.toDateString();var mins=now.getHours()*60+now.getMinutes();var win=null;APP_POPUP_TIMES.forEach(function(t){var q=t.split(":"),m=(+q[0])*60+(+q[1]);if(mins>=m&&mins<m+60)win=t;});if(!win)return;var shown=[];try{shown=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}if(shown.indexOf(win)>=0)return;shown.push(win);try{localStorage.setItem(key,JSON.stringify(shown))}catch(e){}$("appPop").style.display="flex";})();
 })();
 </script>
 </body>
