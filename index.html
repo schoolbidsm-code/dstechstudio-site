@@ -107,7 +107,7 @@ nav{position:sticky;top:0;z-index:50;background:rgba(18,6,8,.82);backdrop-filter
 .uchip{display:flex;align-items:center;gap:8px;background:rgba(200,35,47,.1);border:1px solid var(--line);padding:7px 12px;border-radius:100px;font-size:12px;color:#e8b8ba;max-width:190px}
 .uchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .uchip button{background:none;border:none;color:#fb7185;cursor:pointer;font-size:12px;font-weight:600;padding:0}
-.cta-sm{display:inline-block;padding:9px 20px;border-radius:10px;background:var(--grad);color:#fff;text-decoration:none;font-size:13.5px;font-weight:600}
+.cta-sm{display:inline-block;padding:9px 20px;border-radius:10px;background:rgba(200,35,47,.18);border:1px solid rgba(200,35,47,.5);color:#ffd9dc;text-decoration:none;font-size:13.5px;font-weight:600;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 
 /* LAYOUT */
 .wrap{max-width:1150px;margin:auto;padding:64px 20px}
@@ -118,11 +118,11 @@ h1{font-size:clamp(34px,5.4vw,58px);line-height:1.1;font-weight:800;letter-spaci
 .hero p{color:var(--mut);font-size:16.5px;line-height:1.7;margin:18px 0 24px;max-width:520px}
 .btns{display:flex;gap:14px;flex-wrap:wrap}
 .btn{padding:14px 28px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;transition:.25s;display:inline-block;text-align:center}
-.btn-a{background:var(--grad);color:#fff;box-shadow:0 12px 32px rgba(139,13,26,.4)}
-.btn-a:hover{transform:translateY(-2px)}
-.btn-b{border:1px solid var(--line);color:var(--txt);background:rgba(255,255,255,.03)}
+.btn-a{background:rgba(200,35,47,.16);border:1px solid rgba(200,35,47,.5);color:#fff;box-shadow:0 10px 30px rgba(139,13,26,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn-a:hover{background:rgba(200,35,47,.34);transform:translateY(-2px)}
+.btn-b{border:1px solid rgba(245,242,237,.25);color:var(--txt);background:rgba(255,255,255,.06);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .btn-b:hover{border-color:var(--acc)}
-.heroimg img{width:100%;border-radius:22px;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.heroimg img{width:100%;border-radius:22px;border:1px solid rgba(200,35,47,.25);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 90px rgba(139,13,26,.4)}
 .cursor{display:inline-block;width:3px;height:1em;background:var(--acc2);margin-left:6px;animation:blink 1s steps(1) infinite;vertical-align:-2px}
 @keyframes blink{50%{opacity:0}}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
@@ -130,14 +130,15 @@ h1{font-size:clamp(34px,5.4vw,58px);line-height:1.1;font-weight:800;letter-spaci
 .stat b{display:block;font-size:30px;font-family:'Sora',sans-serif;font-weight:800}
 .stat span{color:var(--mut);font-size:13px}
 
-.marq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;background:rgba(26,7,9,.5);margin:10px 0}
-.mtrack{white-space:nowrap;font-family:'Sora',sans-serif;font-size:15px;color:#d98a8c;animation:mv 22s linear infinite}
+.marq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;background:rgba(26,7,9,.55);margin:10px 0}
+.marq:hover .mtrack{animation-play-state:paused}
+.mtrack{display:inline-block;white-space:nowrap;font-family:'Sora',sans-serif;font-size:14.5px;font-weight:600;letter-spacing:2.5px;color:#e8b8ba;animation:mv 26s linear infinite}
 @keyframes mv{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-.sec{display:none}
+/* sections visible to everyone */
 .secin{max-width:1150px;margin:auto;padding:70px 20px}
 .kicker{display:inline-block;color:#d98a8c;font-size:12.5px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px}
-.sec-h{font-size:clamp(26px,3.6vw,40px);font-weight:800;letter-spacing:-.4px}
+.sec-h{font-size:clamp(26px,3.6vw,40px);font-weight:800;letter-spacing:-.4px;text-shadow:0 0 46px rgba(200,35,47,.3)}
 .sec-p{color:var(--mut);margin-top:10px;max-width:660px;line-height:1.7}
 
 .svgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:34px}
@@ -482,7 +483,7 @@ body{background:radial-gradient(1200px 600px at 75% -10%,rgba(139,13,26,.38),tra
     <div>
       <span class="tagchip">Complete Digital Solutions Under One Roof</span>
       <h1>Welcome To<br><span class="gradtxt">DS Tech Studio</span><br><span id="typeTxt" style="font-size:.55em"></span><span class="cursor"></span></h1>
-      <p>Websites, video editing, graphic design and automation, delivered by one professional studio. Premium quality, honest pricing and always on-time delivery.</p>
+      <p>Premium websites, scroll-stopping video edits, brand designs and smart automation. One studio for everything digital, with honest pricing and on-time delivery, every time.</p>
       <div class="btns">
         <a href="#request" class="btn btn-a">Get Started &#8594;</a>
         <a href="#services" class="btn btn-b">Explore Services</a>
@@ -498,6 +499,8 @@ body{background:radial-gradient(1200px 600px at 75% -10%,rgba(139,13,26,.38),tra
     <div class="stat rv"><b class="gradtxt" data-count="24">0</b><span>Support Hours</span></div>
   </div>
 </section>
+
+<div class="marq"><div class="mtrack">PREMIUM WEBSITES&nbsp;&nbsp;&#183;&nbsp;&nbsp;VIDEO EDITING&nbsp;&nbsp;&#183;&nbsp;&nbsp;GRAPHIC DESIGN&nbsp;&nbsp;&#183;&nbsp;&nbsp;WORDPRESS&nbsp;&nbsp;&#183;&nbsp;&nbsp;REACT&nbsp;&nbsp;&#183;&nbsp;&nbsp;JAVASCRIPT&nbsp;&nbsp;&#183;&nbsp;&nbsp;ADOBE PREMIERE PRO&nbsp;&nbsp;&#183;&nbsp;&nbsp;PHOTOSHOP&nbsp;&nbsp;&#183;&nbsp;&nbsp;FIGMA&nbsp;&nbsp;&#183;&nbsp;&nbsp;CANVA&nbsp;&nbsp;&#183;&nbsp;&nbsp;SEO &amp; GOOGLE ADS&nbsp;&nbsp;&#183;&nbsp;&nbsp;AUTOMATION BOTS&nbsp;&nbsp;&#183;&nbsp;&nbsp;IoT PROJECTS&nbsp;&nbsp;&#183;&nbsp;&nbsp;ESP32 &amp; ARDUINO&nbsp;&nbsp;&#183;&nbsp;&nbsp;PREMIUM WEBSITES&nbsp;&nbsp;&#183;&nbsp;&nbsp;VIDEO EDITING&nbsp;&nbsp;&#183;&nbsp;&nbsp;GRAPHIC DESIGN&nbsp;&nbsp;&#183;&nbsp;&nbsp;WORDPRESS&nbsp;&nbsp;&#183;&nbsp;&nbsp;REACT&nbsp;&nbsp;&#183;&nbsp;&nbsp;JAVASCRIPT&nbsp;&nbsp;&#183;&nbsp;&nbsp;ADOBE PREMIERE PRO&nbsp;&nbsp;&#183;&nbsp;&nbsp;PHOTOSHOP&nbsp;&nbsp;&#183;&nbsp;&nbsp;FIGMA&nbsp;&nbsp;&#183;&nbsp;&nbsp;CANVA&nbsp;&nbsp;&#183;&nbsp;&nbsp;SEO &amp; GOOGLE ADS&nbsp;&nbsp;&#183;&nbsp;&nbsp;AUTOMATION BOTS&nbsp;&nbsp;&#183;&nbsp;&nbsp;IoT PROJECTS&nbsp;&nbsp;&#183;&nbsp;&nbsp;ESP32 &amp; ARDUINO&nbsp;&nbsp;&#183;&nbsp;&nbsp;</div></div>
 
 <div class="badgestrip"><span>&#10003; 120+ Projects Delivered</span><span>&#9733; Rated By Clients</span><span>&#9889; On-Time Delivery</span><span>&#128295; Free After-Support</span><span>&#127468;&#127475; Hindi + English</span></div>
 
@@ -893,7 +896,7 @@ function requireAuth(a){if(authed())a();else{pendAction=a;openGate({title:"Login
 /* session restore */
 (function(){
   if(!localStorage.getItem("ds_token")){const c=dsGetCookie();if(c)try{localStorage.setItem("ds_token",c);}catch(e){}}
-  if(localStorage.getItem("ds_token"))unlock();else setChip();
+  unlock();
   if(location.hash==="#dsadmin")$("adminPanel").style.display="block";
 })();
 
@@ -1064,12 +1067,13 @@ function showImageLabPop(){var p=document.getElementById("plPop");if(p){p.style.
 .navauth a{cursor:pointer;text-decoration:none;font-size:13.5px;font-weight:600;color:#cfd8f0;padding:8px 14px;border-radius:10px;border:1px solid rgba(245,242,237,.25);background:rgba(245,242,237,.07)}
 .navauth a:hover{background:rgba(245,242,237,.16)}
 .herostrip{display:flex;gap:10px;margin-top:26px}
-.herostrip img{width:112px;height:78px;object-fit:cover;border-radius:12px;border:1px solid var(--line);opacity:.92}
+.herostrip img{width:134px;height:94px;object-fit:cover;border-radius:14px;border:1px solid rgba(200,35,47,.3);box-shadow:0 10px 26px rgba(0,0,0,.5);opacity:1;transition:.25s}
+.herostrip img:hover{transform:translateY(-4px) scale(1.04);border-color:rgba(200,35,47,.6)}
 #gallery{background:radial-gradient(900px 420px at 88% -10%,rgba(124,58,237,.16),transparent),radial-gradient(760px 400px at -5% 105%,rgba(59,130,246,.13),transparent)}
 .gal figure{border-radius:18px;overflow:hidden;border:1px solid rgba(148,163,255,.16);background:rgba(255,255,255,.03);box-shadow:0 18px 40px rgba(3,7,25,.35);transition:.35s}
 .gal figure:hover{transform:translateY(-4px);box-shadow:0 26px 54px rgba(3,7,25,.5)}
 .gal figure:hover img{transform:scale(1.05)}
-.navauth a#nv-login{background:linear-gradient(135deg,#c8232f,#8B0D1A);border:none;color:#F5F2ED;box-shadow:0 6px 18px rgba(200,35,47,.35)}
+.navauth a#nv-login{background:rgba(200,35,47,.2);border:1px solid rgba(200,35,47,.55);color:#ffd9dc;box-shadow:0 6px 18px rgba(200,35,47,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .navauth a#nv-register{background:rgba(245,242,237,.1);border:1px solid rgba(245,242,237,.4);color:#F5F2ED;box-shadow:none}
 .navauth a:hover{filter:brightness(1.12)}
 #fbCard{background:linear-gradient(165deg,#131a3d,#0b1027);border:1px solid rgba(129,140,248,.28);box-shadow:0 30px 80px rgba(0,0,0,.6)}
