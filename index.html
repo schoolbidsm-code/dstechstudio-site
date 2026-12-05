@@ -883,7 +883,6 @@ function unlock(){
   setChip();
   if($("ptGate"))$("ptGate").style.display="none";
   document.querySelectorAll(".rv").forEach(el=>{const r=el.getBoundingClientRect();if(r.top<window.innerHeight)el.classList.add('in');});
-  try{showImageLabPop();}catch(e){}
   if(pendAction){var a=pendAction;pendAction=null;try{a()}catch(e){}}
 }
 function dsCookie(v){try{document.cookie="ds_token="+encodeURIComponent(v)+";max-age=31536000;path=/;SameSite=Lax";}catch(e){}}
@@ -1035,7 +1034,6 @@ function showImageLabPop(){var p=document.getElementById("plPop");if(p){p.style.
  document.getElementById("plX").addEventListener("click",function(e){e.stopPropagation();p.style.display="none";});
  p.addEventListener("click",function(e){if(e.target===p)p.style.display="none";});
  document.getElementById("plCard").addEventListener("click",function(){p.style.display="none";var t=document.getElementById("phototools");if(t)t.scrollIntoView({behavior:"smooth"});});
- if(document.getElementById("gate")&&document.getElementById("gate").style.display==="none")showImageLabPop();
 })();
 </script>
 <style>
@@ -1162,7 +1160,7 @@ $("appGo").onclick=function(){if(authed()){location.href="DStechStudio-v1.1.apk"
     },true);
   })();
 var APP_POPUP_TIMES=["09:00","14:00","19:00"];
-(function(){if(!APP_POPUP_TIMES.length)return;var now=new Date(),key="appPop"+now.toDateString();var mins=now.getHours()*60+now.getMinutes();var win=null;APP_POPUP_TIMES.forEach(function(t){var q=t.split(":"),m=(+q[0])*60+(+q[1]);if(mins>=m&&mins<m+60)win=t;});if(!win)return;var shown=[];try{shown=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}if(shown.indexOf(win)>=0)return;shown.push(win);try{localStorage.setItem(key,JSON.stringify(shown))}catch(e){}$("appPop").style.display="flex";})();
+(function(){if(!APP_POPUP_TIMES.length)return;var now=new Date(),key="appPop"+now.toDateString();var mins=now.getHours()*60+now.getMinutes();var win=null;APP_POPUP_TIMES.forEach(function(t){var q=t.split(":"),m=(+q[0])*60+(+q[1]);if(mins>=m&&mins<m+60)win=t;});if(!win)return;var shown=[];try{shown=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}if(shown.indexOf(win)>=0)return;shown.push(win);try{localStorage.setItem(key,JSON.stringify(shown))}catch(e){}showImageLabPop();})();
 })();
 </script>
 </body>
