@@ -651,7 +651,7 @@ body{background:radial-gradient(1200px 600px at 75% -10%,rgba(139,13,26,.38),tra
   </div>
 </div></section>
 
-<footer>DS Tech Studio &middot; <b>Digital Solutions</b><br>Web &middot; Media &middot; Design &middot; Automation &middot; IoT Projects<br><img src="app-qr.png" alt="Scan to download the DS Tech Studio app" style="width:140px;height:140px;border-radius:14px;background:#fff;padding:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:block;margin:12px auto 8px"><a href="DStechStudio-v1.1.apk" id="dlApk" style="color:#c8232f;font-weight:700;text-decoration:none">Download App (Android)</a><br><span style="font-size:12px;color:#cfd8e3">Scan the QR to download the app</span></footer>
+<footer>DS Tech Studio &middot; <b>Digital Solutions</b><br>Web &middot; Media &middot; Design &middot; Automation &middot; IoT Projects<br><img src="app-qr.png" alt="Scan to download the DS Tech Studio app" style="width:140px;height:140px;border-radius:14px;background:#fff;padding:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:block;margin:12px auto 8px"><a href="DStechStudio-v1.2.apk" id="dlApk" style="color:#c8232f;font-weight:700;text-decoration:none">Download App (Android)</a><br><span style="font-size:12px;color:#cfd8e3">Scan the QR to download the app</span></footer>
 </main>
 
 <script>
@@ -1145,7 +1145,7 @@ $("ptGateBtn").onclick=function(){pendAction=null;openGate({title:"Login Require
 $("dlApk").addEventListener("click",function(e){if(!authed()){e.preventDefault();pendAction=null;openGate({title:"Login Required",sub:"Please log in to download the app"});}});
 $("gateClose").onclick=function(){$("gate").style.display="none";$("gate").classList.remove("open");pendAction=null;};
 $("appX").onclick=function(){$("appPop").style.display="none";};
-$("appGo").onclick=function(){if(authed()){location.href="DStechStudio-v1.1.apk";}else{pendAction=null;openGate({title:"Login Required",sub:"Please log in to download the app"});}};
+$("appGo").onclick=function(){if(authed()){location.href="DStechStudio-v1.2.apk";}else{pendAction=null;openGate({title:"Login Required",sub:"Please log in to download the app"});}};
   /* Guest gate: any click on buttons/links/images asks to login first */
   (function(){
     document.addEventListener("click",function(e){
