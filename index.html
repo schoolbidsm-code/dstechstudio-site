@@ -467,7 +467,7 @@ body{background:radial-gradient(1200px 600px at 75% -10%,rgba(139,13,26,.38),tra
   </div>
   <div class="navlinks">
     <a href="#home">Home</a><a href="#services">Services</a><a href="#why">Why Us</a>
-    <a href="#process">Process</a><a href="#iot">School &amp; IoT</a><a href="#gallery">Work</a><a href="#pricing">Pricing</a><a href="#phototools">Photo Tools</a><a href="#request">Request</a>
+    <a href="#process">Process</a><a href="#iot">School &amp; IoT</a><a href="#gallery">Work</a><a href="#pricing">Pricing</a><a href="#phototools">Photo Tools</a><a href="model-papers.html">Model Papers</a><a href="#request">Request</a>
   </div>
   <div class="navright">
     <div class="navauth" id="navauth" style="display:none"><a href="#" id="nv-login">Login</a><a href="#" id="nv-register">Register</a></div>
@@ -1015,8 +1015,16 @@ var gn=document.querySelector('#gate .gnote');if(gn)gn.textContent='BUILD \u00b7
 #plPop .plX{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(10,12,25,.65);color:#fff;font-size:19px;font-weight:700;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 #plPop .plX:hover{background:rgba(255,255,255,.22)}
 @keyframes plIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+#mpPop{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;background:rgba(5,8,20,.78);backdrop-filter:blur(5px);padding:16px}
+#mpPop .mpCard{position:relative;max-width:760px;width:100%;border-radius:24px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6);animation:plIn .25s ease}
+#mpPop .mpCard a{display:block;cursor:pointer}
+#mpPop .mpCard img{display:block;width:100%;height:auto}
+#mpPop .mpX{position:absolute;top:10px;right:10px;width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(10,12,25,.72);color:#fff;font-size:22px;font-weight:700;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:2}
+#mpPop .mpX:hover{background:rgba(255,255,255,.25)}
+@media(max-width:640px){#mpPop .mpX{width:38px;height:38px;font-size:18px;top:6px;right:6px}}
 </style>
 <div id="plPop"><div class="plCard" id="plCard"><button class="plX" id="plX" aria-label="Close">&#215;</button><img src="imagelab-popup.webp" alt="Divyansh ImageLab - Photo Editing and Image Tools" draggable="false"></div></div>
+<div id="mpPop"><div class="mpCard" id="mpCard"><a href="model-papers.html" target="_blank" rel="noopener" aria-label="Open UP Board Model Papers"><img src="modelpaper-popup.png?v=1" alt="UP Board Model Papers Class 10 and 12 - Previous 5 years papers and latest 2027 model paper, English and Hindi medium, free download" draggable="false"></a><button class="mpX" id="mpX" aria-label="Close" type="button">&#215;</button></div></div>
 <script>
 function showImageLabPop(){var p=document.getElementById("plPop");if(p){p.style.display="flex";}}
 (function(){var p=document.getElementById("plPop");if(!p)return;
@@ -1173,6 +1181,10 @@ $("appGo").onclick=function(){if(authed()){location.href="DStechStudio-v1.3.apk"
   })();
 var APP_POPUP_TIMES=["09:00","14:00","19:00"];
 (function(){if(!APP_POPUP_TIMES.length)return;var now=new Date(),key="appPop"+now.toDateString();var mins=now.getHours()*60+now.getMinutes();var win=null;APP_POPUP_TIMES.forEach(function(t){var q=t.split(":"),m=(+q[0])*60+(+q[1]);if(mins>=m&&mins<m+60)win=t;});if(!win)return;var shown=[];try{shown=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}if(shown.indexOf(win)>=0)return;shown.push(win);try{localStorage.setItem(key,JSON.stringify(shown))}catch(e){}showImageLabPop();})();
+(function(){var p=document.getElementById("mpPop");if(!p)return;function mpShow(){p.style.display="flex";}
+mpShow();
+document.getElementById("mpX").addEventListener("click",function(e){e.stopPropagation();e.preventDefault();p.style.display="none";});
+})();
 })();
 </script>
 </body>
