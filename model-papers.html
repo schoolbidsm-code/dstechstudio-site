@@ -76,6 +76,23 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,11,11,.92);backdrop-f
 .pid span{color:#F5F2ED;font-weight:700}
 .pnote{font-size:12px;color:#a99f9b;margin-top:12px;text-align:left}
 .pclose{position:absolute;top:6px;right:12px;background:none;border:0;color:#F5F2ED;font-size:22px;cursor:pointer}
+.pqr{margin:14px auto 0;background:#fff;border-radius:12px;padding:10px;width:190px}
+.pqr img{display:block;width:100%;height:auto;border-radius:6px}
+.pqrnote{font-size:12px;color:#a99f9b;margin-top:8px}
+.pterms{margin-top:14px;text-align:left;border:1px solid #6B1E23;border-radius:10px;padding:12px}
+.pterms>b{color:var(--gold);font-size:14px}
+.ptxt{max-height:170px;overflow-y:auto;margin-top:8px;padding-right:4px}
+.ptxt p{font-size:12px;color:#cfc6c2;line-height:1.55;margin:0 0 8px}
+.ptick{display:flex;gap:8px;align-items:flex-start;margin-top:6px;font-size:12.5px;color:#F5F2ED;text-align:left;cursor:pointer}
+.ptick input{margin-top:2px;accent-color:#E9B44C;width:16px;height:16px;flex:none}
+.putr{margin-top:12px;text-align:left}
+.putr input{width:100%;box-sizing:border-box;background:#0B0B0B;border:1px solid #6B1E23;border-radius:10px;color:#F5F2ED;padding:11px;font-size:14px;font-family:inherit}
+#paySuccess{text-align:center;padding:8px 0}
+#paySuccess p{color:#cfc6c2;font-size:14px;line-height:1.5;margin:8px 0 0}
+.coin{width:84px;height:84px;margin:6px auto 10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#E9B44C 55%,#b8842a);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;color:#5c0910;box-shadow:0 0 34px rgba(233,180,76,.55);animation:coinPop .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes coinPop{0%{transform:translateY(-46px) scale(.4);opacity:0}60%{transform:translateY(6px) scale(1.08);opacity:1}100%{transform:translateY(0) scale(1)}}
+.ptick2{width:40px;height:40px;border-radius:50%;background:#1f7a3d;color:#fff;font-size:22px;line-height:40px;margin:10px auto 6px;animation:coinPop .6s .25s both}
+.psucc{font-size:20px;color:#E9B44C}
 
 .sec-h{margin:28px 0 10px;font-size:20px;color:var(--gold);letter-spacing:.2px}
 .cls-h{margin:20px 0 8px;font-size:14px;color:rgba(245,242,237,.75);text-transform:uppercase;letter-spacing:1.2px}
@@ -174,7 +191,7 @@ html:not(.dsapp) #dsLoader,html:not(.dsapp) #dsBar{display:none!important}
 
   <div id="unlock" class="unlockbox">
     <b>Unlock to Access All</b>
-    <p>2024, 2023, 2022 exam papers &middot; English Medium &middot; PDF for every subject. One payment of &#8377;59 unlocks all papers of all three years.</p>
+    <p>2024, 2023, 2022 exam papers &middot; English Medium &middot; PDF for every subject, plus the UP Board exam time table. One payment of &#8377;59, unlocked for your account forever.</p>
     <button class="bigbtn" onclick="unlockPay('2022-24','all subjects')">Unlock to Access All &middot; &#8377;59</button>
   </div>
 
@@ -184,20 +201,48 @@ html:not(.dsapp) #dsLoader,html:not(.dsapp) #dsBar{display:none!important}
       <b>UP Board Exam Time Table 2027</b>
       <p>Exam time table, subject-wise schedule and the full timetable PDF. The moment the board releases it, you get it here first.</p>
     </div>
-    <span class="soon">Coming Soon</span>
+    <span class="soon" id="ttState">Coming Soon</span>
   </div>
   <div class="note"><b>Note:</b> papers are being uploaded, all PDFs will be available here soon. To request any paper or subject, leave a message on the <a href="index.html#request">Request page</a>.</div>
 <div class="foot">DS Tech Studio &middot; UP Board Model Paper 2027 &middot; www.dstechstudio.vercel.app</div>
 <div id="payModal" role="dialog" aria-modal="true">
   <div class="pcard">
     <button class="pclose" onclick="payClose()" aria-label="Close">&times;</button>
-    <b>Unlock for &#8377;59</b>
-    <p>One payment unlocks the 2022, 2023, 2024 exam papers for every subject (Class 10 + 12).</p>
-    <button class="pbtn" onclick="payUpi()">Pay &#8377;59 &middot; UPI (GPay / PhonePe / Paytm)</button>
-    <div class="pid">UPI ID: <span id="upiTxt">dsrajput437374-1@oksbi</span></div>
-    <button class="pbtn2" onclick="copyUpi()">Copy UPI ID</button>
-    <p class="pnote">After paying, tap the button below. The website confirms it instantly, no WhatsApp needed.</p>
-    <button class="pbtn2" onclick="payDone()">I Have Paid &amp;middot; Confirm Here</button>
+    <div id="payMain">
+      <b>Unlock for &#8377;59</b>
+      <p>One payment unlocks the 2022, 2023 and 2024 exam papers for every subject (Class 10 + 12), plus the UP Board exam time table, for your account. Pay once, unlocked forever.</p>
+      <div class="pqr"><img src="gpay-qr.jpg" alt="Payment QR code"></div>
+      <p class="pqrnote">Scan this QR in any UPI app, or tap the button below to pay.</p>
+      <button class="pbtn" onclick="payUpi()">Pay &#8377;59 &middot; Open UPI App</button>
+      <div class="pid">UPI ID: <span id="upiTxt">dsrajput437374-1@oksbi</span></div>
+      <button class="pbtn2" onclick="copyUpi()">Copy UPI ID</button>
+      <div class="pterms">
+        <b>Terms &amp; Conditions</b>
+        <div class="ptxt">
+          <p>1. The unlock fee is a one-time payment of &#8377;59 for digital access to the locked model papers (2022, 2023 and 2024) and the exam timetable on this website.</p>
+          <p>2. All payments are final and non-refundable. No refund, return, exchange or cancellation will be given under any circumstances once the payment is made.</p>
+          <p>3. The unlocked content is for your personal study use only. It cannot be shared, resold, uploaded or redistributed anywhere.</p>
+          <p>4. By making this payment you confirm that you are paying voluntarily, of your own free will, and that you fully understand the amount will not be refunded.</p>
+          <p>5. DS Tech Studio shall not be held responsible or liable for any loss, dispute, claim or issue arising from this payment or from the use of the unlocked content.</p>
+          <p>6. The unlock is linked to your account. One successful payment unlocks all paid content for that account permanently.</p>
+          <p>7. If you have paid but the unlock does not appear, contact us on WhatsApp with your payment reference (UTR) number and we will verify and unlock your account manually.</p>
+          <p>8. These terms may be updated from time to time. The version shown at the time of your payment applies to your payment.</p>
+        </div>
+        <label class="ptick"><input type="checkbox" id="tcAgree"> I have read and agree to the Terms &amp; Conditions</label>
+      </div>
+      <div class="putr">
+        <input id="utrIn" type="text" inputmode="numeric" maxlength="12" placeholder="Enter 12-digit UPI reference (UTR) number">
+        <p class="pnote">Find it in your UPI app: open the payment, then payment details, then UPI reference number.</p>
+      </div>
+      <button class="pbtn" onclick="payDone()">I Have Paid &middot; Confirm &amp; Unlock</button>
+    </div>
+    <div id="paySuccess" style="display:none">
+      <div class="coin"><span>&#8377;</span></div>
+      <div class="ptick2">&#10003;</div>
+      <b class="psucc">Payment Successful</b>
+      <p>All papers and the timetable are unlocked for your account. Download anything, anytime.</p>
+      <button class="pbtn" onclick="payClose()">Start Downloading</button>
+    </div>
   </div>
 </div>
 <div id="toast"></div>
@@ -206,6 +251,7 @@ var tt=null;function toast(m){var t=document.getElementById("toast");t.textConte
 var SUB10=["hindi","english","math","science","sst","sanskrit","computer"];
 var SUB12=["hindi","english","physics","chemistry","biology","math","accounts","business","economics","computer"];
 function dlOne(f,y,okcb){
+  if(/-(2022|2023|2024)\.pdf$/.test(f)&&!isUnlocked()){toast("The 2022-24 papers need the one-time \u20b959 unlock");unlockPay("2022-24","all subjects");return;}
   fetch(f,{method:"HEAD"}).then(function(r){
     if(r.ok){var a=document.createElement("a");a.href=f;a.download="";document.body.appendChild(a);a.click();a.remove();okcb(true);}
     else okcb(false);
@@ -236,12 +282,22 @@ function dlFreeAll(cls){
   })();
 }
 var UPI_ID="dsrajput437374-1@oksbi";
+function isUnlocked(){try{return localStorage.getItem("mp_unlock")==="1";}catch(e){return false;}}
 function unlockPay(y,slug){
+  var email="";try{email=localStorage.getItem("ds_email")||"";}catch(e){}
+  if(!email){toast("Login required to unlock. Please log in first.");return;}
   var m=document.getElementById("payModal");
   m.setAttribute("data-y",y||"");m.setAttribute("data-s",slug||"");
+  var a=document.getElementById("payMain"),b=document.getElementById("paySuccess");
+  if(a)a.style.display="block";if(b)b.style.display="none";
   m.style.display="flex";
 }
-function payClose(){document.getElementById("payModal").style.display="none";}
+function payClose(){var m=document.getElementById("payModal");m.style.display="none";var a=document.getElementById("payMain"),b=document.getElementById("paySuccess");if(a)a.style.display="block";if(b)b.style.display="none";}
+function applyUnlock(){
+  try{localStorage.setItem("mp_unlock","1");}catch(e){}
+  var u=document.getElementById("unlock");if(u)u.style.display="none";
+  var t=document.getElementById("ttState");if(t)t.textContent="Unlocked \u00b7 Included";
+}
 function payUpi(){
   var l="upi://pay?pa="+encodeURIComponent(UPI_ID)+"&pn="+encodeURIComponent("DS Tech Studio")+"&am=59&cu=INR&tn="+encodeURIComponent("Model Paper Unlock 59");
   var ok=false;
@@ -254,22 +310,32 @@ function copyUpi(){
   else fb();
 }
 var API="https://rpic-school-divyansh-services-api.hf.space";
+(function(){
+  var email="";try{email=localStorage.getItem("ds_email")||"";}catch(e){}
+  if(!email)return;
+  fetch(API+"/api/unlock/status?email="+encodeURIComponent(email)).then(function(r){return r.json();}).then(function(d){if(d&&d.ok&&d.unlocked)applyUnlock();}).catch(function(){});
+})();
 function payDone(){
   var m=document.getElementById("payModal");
   var y=m.getAttribute("data-y")||"",sl=m.getAttribute("data-s")||"";
   var email="";try{email=localStorage.getItem("ds_email")||"";}catch(e){}
+  if(!email){toast("Login required to unlock. Please log in first.");return;}
+  var tc=document.getElementById("tcAgree");
+  if(!tc.checked){toast("Please tick the Terms & Conditions box first");return;}
+  var utr=(document.getElementById("utrIn").value||"").replace(/\D/g,"");
+  if(utr.length!==12){toast("Enter the 12-digit UPI reference (UTR) number from your UPI app");return;}
   var btn=event&&event.target;var oldt=btn?btn.textContent:"";
   if(btn){btn.disabled=true;btn.textContent="Confirming…";}
   fetch(API+"/api/payment/claim",{method:"POST",headers:{"content-type":"application/json"},
-    body:JSON.stringify({email:email,years:y||"2022-24",note:sl||"model papers"})})
+    body:JSON.stringify({email:email,years:y||"2022-24",note:sl||"model papers",utr:utr,terms:true})})
   .then(function(r){return r.json().catch(function(){return{};});})
   .then(function(d){
     if(btn){btn.disabled=false;btn.textContent=oldt;}
     if(d&&d.ok){
-      try{localStorage.setItem("mp_unlock","1");}catch(e){}
-      var u=document.getElementById("unlock");if(u)u.style.display="none";
-      payClose();
-      toast("Payment confirmed on the website. Papers unlocked.");
+      applyUnlock();
+      document.getElementById("payMain").style.display="none";
+      document.getElementById("paySuccess").style.display="block";
+      toast("Payment confirmed. Everything is unlocked for your account.");
     }else{toast((d&&d.detail)||"Could not confirm, please try again");}
   })
   .catch(function(){if(btn){btn.disabled=false;btn.textContent=oldt;}toast("Internet problem, please try again");});

@@ -513,10 +513,12 @@ html:not(.dsapp) #dsLoader,html:not(.dsapp) #dsBar{display:none!important}
       <button class="atab on" id="tab-users">Registered Users</button>
       <button class="atab" id="tab-reqs">Project Requests</button>
       <button class="atab" id="tab-export">Export Data</button>
+      <button class="atab" id="tab-pay">Payments / Unlock</button>
     </div>
     <div id="a-users"></div>
     <div id="a-reqs" style="display:none"></div>
     <div id="a-export" style="display:none"><button class="gbtn" style="width:auto;padding:11px 22px;font-size:13.5px" id="btn-export">Download JSON Backup</button></div>
+    <div id="a-pay" style="display:none"><div id="payList" style="font-size:13px;color:#bbb;margin-bottom:10px"></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="unlockEmail" placeholder="Email to unlock" style="flex:1;min-width:200px;padding:11px;border-radius:9px;border:1px solid #444;background:#141414;color:#eee"><button class="gbtn" style="width:auto;padding:11px 22px;font-size:13.5px" id="btn-unlock">Unlock Now</button></div></div>
   </div>
 </div></div></div>
 
@@ -1042,6 +1044,29 @@ function esc(s){return String(s).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&
 $("tab-users").onclick=()=>{sw('a-users',this);};
 $("tab-reqs").onclick=()=>{sw('a-reqs',this);};
 $("tab-export").onclick=()=>{sw('a-export',this);};
+$("tab-pay").onclick=()=>{sw('a-pay',this);loadPayments();};
+
+async function loadPayments(){
+  const el=$("payList");
+  try{
+    const r=await fetch(API+"/api/admin/payments",{headers:{authorization:"Bearer "+admToken}});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok&&d.ok){
+      const rows=(d.payments||[]).map(p=>`<div style="padding:6px 0;border-bottom:1px solid #2a2a2a">${p.email||"-"} &middot; Rs ${p.amount||59} &middot; ${(p.utr?("UTR "+p.utr):"no UTR")} &middot; ${p.status||""} &middot; ${p.ts||""}</div>`).join("")||"<div>No payment claims yet</div>";
+      el.innerHTML=rows+`<div style="margin-top:8px;color:#8f8">Total: Rs ${d.total_amount} &middot; ${d.total} claims</div>`;
+    } else el.textContent="Could not load payments";
+  }catch(e){el.textContent="Internet problem";}
+}
+$("btn-unlock").onclick=async()=>{
+  const e=$("unlockEmail").value.trim().toLowerCase();
+  if(!e){alert("Enter the email to unlock");return;}
+  try{
+    const r=await fetch(API+"/api/admin/unlock",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+admToken},body:JSON.stringify({email:e})});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok&&d.ok){alert(e+" is now unlocked");loadPayments();}
+    else alert(d.detail||"Failed");
+  }catch(e2){alert("Internet problem, please try again");}
+};
 function sw(id,btn){
   ['a-users','a-reqs','a-export'].forEach(x=>document.getElementById(x).style.display=x===id?'block':'none');
   document.querySelectorAll('.atab').forEach(x=>x.classList.remove('on'));
