@@ -84,9 +84,51 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,11,11,.92);backdrop-f
 .unlockbox b{font-size:20px;color:var(--gold)}
 .unlockbox p{font-size:13.5px;color:rgba(245,242,237,.85);margin:8px 0 0;line-height:1.6}
 .unlockbox .bigbtn{max-width:420px;margin:14px auto 0}
+
+/* DS loader */
+#dsLoader{position:fixed;inset:0;z-index:100000;background:#0B0B0B;display:flex;align-items:center;justify-content:center;transition:opacity .6s}
+#dsLoader.out{opacity:0;pointer-events:none}
+.dsl-in{display:flex;flex-direction:column;align-items:center;gap:20px}
+.dsl-logo{width:76px;height:76px;border-radius:18px;box-shadow:0 0 44px rgba(233,180,76,.35);animation:dsPulse 1.6s ease-in-out infinite}
+.dsl-ring{position:relative;width:88px;height:88px}
+.dsl-ring i{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#E9B44C;animation:dsWave 1.1s linear infinite}
+.dsl-ring i:nth-child(1){transform:rotate(0deg) translateY(-40px);animation-delay:-1.0083s}.dsl-ring i:nth-child(2){transform:rotate(30deg) translateY(-40px);animation-delay:-0.9167s}.dsl-ring i:nth-child(3){transform:rotate(60deg) translateY(-40px);animation-delay:-0.8250s}.dsl-ring i:nth-child(4){transform:rotate(90deg) translateY(-40px);animation-delay:-0.7333s}.dsl-ring i:nth-child(5){transform:rotate(120deg) translateY(-40px);animation-delay:-0.6417s}.dsl-ring i:nth-child(6){transform:rotate(150deg) translateY(-40px);animation-delay:-0.5500s}.dsl-ring i:nth-child(7){transform:rotate(180deg) translateY(-40px);animation-delay:-0.4583s}.dsl-ring i:nth-child(8){transform:rotate(210deg) translateY(-40px);animation-delay:-0.3667s}.dsl-ring i:nth-child(9){transform:rotate(240deg) translateY(-40px);animation-delay:-0.2750s}.dsl-ring i:nth-child(10){transform:rotate(270deg) translateY(-40px);animation-delay:-0.1833s}.dsl-ring i:nth-child(11){transform:rotate(300deg) translateY(-40px);animation-delay:-0.0917s}.dsl-ring i:nth-child(12){transform:rotate(330deg) translateY(-40px);animation-delay:-0.0000s}
+@keyframes dsWave{0%{opacity:1}70%,100%{opacity:.12}}
+@keyframes dsPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.dsl-bar{position:relative;width:240px;height:10px}
+.dsl-track{position:absolute;inset:0;border-radius:999px;border:1px solid rgba(233,180,76,.5);background:rgba(233,180,76,.08);overflow:hidden}
+#dslFill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:linear-gradient(90deg,#8B0D1A,#E9B44C);transition:width .18s}
+#dslPct{position:absolute;top:-28px;right:0;font-size:12px;color:#E9B44C;font-weight:700;letter-spacing:1px}
+.dsl-txt{font-size:14px;letter-spacing:6px;color:rgba(245,242,237,.92);font-weight:600}
+.dsl-txt i{font-style:normal;display:inline-block;animation:dsBlink 1.2s infinite}
+.dsl-txt i:nth-child(2){animation-delay:.2s}.dsl-txt i:nth-child(3){animation-delay:.4s}
+@keyframes dsBlink{0%,60%{opacity:1}61%,100%{opacity:.1}}
+/* DS bottom taskbar */
+#dsBar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9600;display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:999px;background:rgba(24,12,13,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(233,180,76,.35);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+#dsBar a{display:flex;flex-direction:column;align-items:center;gap:2px;color:rgba(245,242,237,.85);text-decoration:none;padding:6px 12px;border-radius:12px;font-size:10.5px;font-weight:600;transition:.2s}
+#dsBar a svg{width:21px;height:21px;stroke:#E9B44C;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#dsBar a:hover,#dsBar a.on{background:rgba(233,180,76,.14);color:#E9B44C}
+#dsBar a:active{transform:scale(.9)}
+.dsbfab{width:58px;height:58px;border-radius:50%!important;margin-top:-30px;background:linear-gradient(135deg,#8B0D1A,#5c0910)!important;border:2px solid rgba(233,180,76,.65);box-shadow:0 12px 26px rgba(0,0,0,.55),0 0 26px rgba(139,13,26,.55);display:flex;align-items:center;justify-content:center!important;padding:0!important}
+.dsbfab svg{width:26px!important;height:26px!important}
+.dsbfab span{display:none}
+/* button + text animations */
+.btn,.bigbtn{position:relative;overflow:hidden}
+.btn::after,.bigbtn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);transition:left .5s;pointer-events:none}
+.btn:hover::after,.bigbtn:hover::after{left:130%}
+.btn:active,.bigbtn:active{transform:scale(.96)}
+.btn-a{animation:dsGlow 2.6s ease-in-out infinite}
+@keyframes dsGlow{0%,100%{box-shadow:0 10px 30px rgba(201,139,45,.35)}50%{box-shadow:0 10px 36px rgba(233,180,76,.6)}}
+@media(max-width:640px){#dsBar{bottom:10px;padding:8px 10px}#dsBar a{padding:5px 9px}}
 </style>
 </head>
-<body>
+<body><span id="top"></span>
+<div id="dsLoader"><div class="dsl-in">
+<img src="logo.png?v=3" alt="DS Tech Studio" class="dsl-logo">
+<div class="dsl-ring"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dsl-bar"><span class="dsl-track"><span id="dslFill"></span></span><b id="dslPct">0%</b></div>
+<div class="dsl-txt">LOADING<i>.</i><i>.</i><i>.</i></div>
+</div></div>
 <header><div class="navin">
   <a class="navbrand" href="index.html">
     <img src="logo.png?v=3" alt="DS Tech Studio">
@@ -113,14 +155,14 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,11,11,.92);backdrop-f
     <button class="bigbtn" onclick="dlAll('c12','english')">Download All Subjects &middot; English Medium</button>
   </div>
 
-  <h2 class="sec-h">Previous Year Papers &middot; 2025 &amp; 2026 Free</h2>
+  <h2 id="free" class="sec-h">Previous Year Papers &middot; 2025 &amp; 2026 Free</h2>
   <p class="sub">Last two years ke exam papers, turant PDF download. Har subject Hindi aur English medium dono.</p>
   <h3 class="cls-h">Class 10</h3>
   <div class="grid"><div class="scard"><div class="sname">Hindi</div><div class="stags"><span class="tag">Class 10</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c10-hindi-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c10-hindi-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">English</div><div class="stags"><span class="tag">Class 10</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c10-english-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c10-english-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Mathematics</div><div class="stags"><span class="tag">Class 10</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c10-math-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c10-math-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Science</div><div class="stags"><span class="tag">Class 10</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c10-science-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c10-science-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Social Science</div><div class="stags"><span class="tag">Class 10</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c10-sst-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c10-sst-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Sanskrit</div><div class="stags"><span class="tag">Class 10</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c10-sanskrit-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c10-sanskrit-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Computer</div><div class="stags"><span class="tag">Class 10</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c10-computer-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c10-computer-2026.pdf','2026')">2026</button></div></div></div>
   <h3 class="cls-h">Class 12</h3>
   <div class="grid"><div class="scard"><div class="sname">Hindi</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c12-hindi-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c12-hindi-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">English</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c12-english-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c12-english-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Physics</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c12-physics-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c12-physics-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Chemistry</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c12-chemistry-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c12-chemistry-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Biology</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c12-biology-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c12-biology-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Mathematics</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c12-math-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c12-math-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Accountancy</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c12-accounts-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c12-accounts-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Business Studies</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c12-business-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c12-business-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Economics</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c12-economics-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c12-economics-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Computer</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c12-computer-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c12-computer-2026.pdf','2026')">2026</button></div></div></div>
 
-  <div class="unlockbox">
+  <div id="unlock" class="unlockbox">
     <b>Unlock to Access All</b>
     <p>2024, 2023, 2022 ke exam papers &middot; English Medium &middot; har ek subject ka PDF. Ek baar &#8377;59, teeno saal ke sabhi papers unlock.</p>
     <button class="bigbtn" onclick="unlockPay('2022-24','all subjects')">Unlock to Access All &middot; &#8377;59</button>
@@ -201,5 +243,11 @@ function payDone(){
   payClose();
 }
 </script>
-</body>
+<nav id="dsBar" aria-label="Quick menu"><a href="index.html" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5 M5 10v10h14V10"/></svg><span>Home</span></a><a href="#free" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M7 10l5 5 5-5 M12 15V3"/></svg><span>Free</span></a><a href="#top" class="dsbfab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5 M8 7h7"/></svg><span>Papers</span></a><a href="#unlock" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V7a5 5 0 0 1 9.9-1 M5 11h14v10H5z"/></svg><span>Unlock</span></a><a href="index.html#request" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13 M22 2 15 22l-4-9-9-4z"/></svg><span>Request</span></a></nav><script>
+(function(){var L=document.getElementById("dsLoader");if(!L)return;var f=document.getElementById("dslFill"),p=document.getElementById("dslPct"),v=0,t0=Date.now();
+var iv=setInterval(function(){v=Math.min(96,v+Math.random()*16);f.style.width=v+"%";p.textContent=Math.round(v)+"%";},180);
+function done(){clearInterval(iv);f.style.width="100%";p.textContent="100%";setTimeout(function(){L.classList.add("out");setTimeout(function(){L.style.display="none";},650);},260);}
+function kick(){var el=Date.now()-t0;setTimeout(done,el<800?800-el:0);}
+if(document.readyState==="complete")kick();else{window.addEventListener("load",kick);setTimeout(done,2600);}
+})();</script></body>
 </html>
