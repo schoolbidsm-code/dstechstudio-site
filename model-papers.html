@@ -73,6 +73,17 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,11,11,.92);backdrop-f
 .pid span{color:#F5F2ED;font-weight:700}
 .pnote{font-size:12px;color:#a99f9b;margin-top:12px;text-align:left}
 .pclose{position:absolute;top:6px;right:12px;background:none;border:0;color:#F5F2ED;font-size:22px;cursor:pointer}
+
+.sec-h{margin:28px 0 10px;font-size:20px;color:var(--gold);letter-spacing:.2px}
+.cls-h{margin:20px 0 8px;font-size:14px;color:rgba(245,242,237,.75);text-transform:uppercase;letter-spacing:1.2px}
+.allbtns{display:flex;flex-direction:column;gap:10px;max-width:560px}
+.bigbtn{width:100%;background:linear-gradient(135deg,var(--crimson),#5c0910);color:#fff;border:1px solid rgba(233,110,110,.5);border-radius:14px;padding:15px 18px;font-family:inherit;font-size:15.5px;font-weight:700;cursor:pointer;transition:.25s}
+.bigbtn:hover{border-color:var(--gold)}
+.sub{font-size:13.5px;color:rgba(245,242,237,.75);margin:0 0 6px}
+.unlockbox{margin:28px 0 8px;padding:22px 20px;border-radius:20px;background:linear-gradient(135deg,rgba(139,13,26,.4),rgba(233,180,76,.1));border:1px solid rgba(233,110,110,.45);text-align:center}
+.unlockbox b{font-size:20px;color:var(--gold)}
+.unlockbox p{font-size:13.5px;color:rgba(245,242,237,.85);margin:8px 0 0;line-height:1.6}
+.unlockbox .bigbtn{max-width:420px;margin:14px auto 0}
 </style>
 </head>
 <body>
@@ -84,50 +95,46 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,11,11,.92);backdrop-f
   <div class="navlinks"><a href="index.html">Home</a><a class="on" href="model-papers.html">Model Papers</a><a href="index.html#request">Request</a></div>
 </div></header>
 <div class="wrap">
-  <div class="hero"><img src="modelpaper-popup.png?v=2" alt="UP Board Model Paper 2027, Class 10 aur 12 ke liye, Hindi aur English medium" draggable="false"></div>
+  <div class="hero"><img src="modelpaper-popup.png?v=2" alt="UP Board Model Paper 2027, Class 10 aur 12 ke liye, Hindi aur English medium"></div>
   <div class="freebar">
-    <span class="chip free">2025 &middot; 2026 &middot; 2027 Model Paper: Free</span>
-    <span class="chip pay">2022 &middot; 2023 &middot; 2024: &#8377;59 ek baar, sab subjects unlock</span>
+    <span class="chip free">2025 &middot; 2026 Free Papers: Instant PDF Download</span>
+    <span class="chip pay">2022 &middot; 2023 &middot; 2024: &#8377;59 Unlock All</span>
   </div>
-  <div class="price">
-    <b>Ek baar &#8377;59, teeno saal ke sabhi papers</b>
-    <p>2022, 2023 aur 2024 ke exam papers sabhi subjects me, ek hi payment me unlock. Payment ke baad har subject ka PDF seedha download. Hindi aur English medium dono.</p>
+
+  <h2 class="sec-h">Class 10 &middot; Model Paper 2027 (Latest)</h2>
+  <div class="allbtns">
+    <button class="bigbtn" onclick="dlAll('c10','hindi')">Download All Subjects &middot; Hindi Medium</button>
+    <button class="bigbtn" onclick="dlAll('c10','english')">Download All Subjects &middot; English Medium</button>
   </div>
-  <div class="clsbar">
-    <button class="clsbtn on" id="b10">Class 10<small>7 subjects &middot; model paper 2027 + exam papers</small></button>
-    <button class="clsbtn" id="b12">Class 12<small>10 subjects &middot; model paper 2027 + exam papers</small></button>
+
+  <h2 class="sec-h">Class 12 &middot; Model Paper 2027 (Latest)</h2>
+  <div class="allbtns">
+    <button class="bigbtn" onclick="dlAll('c12','hindi')">Download All Subjects &middot; Hindi Medium</button>
+    <button class="bigbtn" onclick="dlAll('c12','english')">Download All Subjects &middot; English Medium</button>
   </div>
-  <div class="grid" id="g10">
-    <div class="scard"><div class="sname">Hindi</div><div class="stags"><span class="tag">Class 10</span><span class="tag tagb">Hindi + English</span></div><div class="srow"><button class="ybtn" data-f="papers/c10-hindi-2027.pdf" data-y="2027">Model 2027</button><button class="ybtn" data-f="papers/c10-hindi-2026.pdf" data-y="2026">2026</button><button class="ybtn" data-f="papers/c10-hindi-2025.pdf" data-y="2025">2025</button><button class="ybtn lock" data-y="2024" onclick="unlockPay(2024,'hindi')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2023" onclick="unlockPay(2023,'hindi')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2022" onclick="unlockPay(2022,'hindi')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button></div></div>
-    <div class="scard"><div class="sname">English</div><div class="stags"><span class="tag">Class 10</span><span class="tag tagb">Hindi + English</span></div><div class="srow"><button class="ybtn" data-f="papers/c10-english-2027.pdf" data-y="2027">Model 2027</button><button class="ybtn" data-f="papers/c10-english-2026.pdf" data-y="2026">2026</button><button class="ybtn" data-f="papers/c10-english-2025.pdf" data-y="2025">2025</button><button class="ybtn lock" data-y="2024" onclick="unlockPay(2024,'english')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2023" onclick="unlockPay(2023,'english')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2022" onclick="unlockPay(2022,'english')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button></div></div>
-    <div class="scard"><div class="sname">Mathematics</div><div class="stags"><span class="tag">Class 10</span><span class="tag tagb">Hindi + English</span></div><div class="srow"><button class="ybtn" data-f="papers/c10-math-2027.pdf" data-y="2027">Model 2027</button><button class="ybtn" data-f="papers/c10-math-2026.pdf" data-y="2026">2026</button><button class="ybtn" data-f="papers/c10-math-2025.pdf" data-y="2025">2025</button><button class="ybtn lock" data-y="2024" onclick="unlockPay(2024,'math')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2023" onclick="unlockPay(2023,'math')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2022" onclick="unlockPay(2022,'math')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button></div></div>
-    <div class="scard"><div class="sname">Science</div><div class="stags"><span class="tag">Class 10</span><span class="tag tagb">Hindi + English</span></div><div class="srow"><button class="ybtn" data-f="papers/c10-science-2027.pdf" data-y="2027">Model 2027</button><button class="ybtn" data-f="papers/c10-science-2026.pdf" data-y="2026">2026</button><button class="ybtn" data-f="papers/c10-science-2025.pdf" data-y="2025">2025</button><button class="ybtn lock" data-y="2024" onclick="unlockPay(2024,'science')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2023" onclick="unlockPay(2023,'science')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2022" onclick="unlockPay(2022,'science')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button></div></div>
-    <div class="scard"><div class="sname">Social Science</div><div class="stags"><span class="tag">Class 10</span><span class="tag tagb">Hindi + English</span></div><div class="srow"><button class="ybtn" data-f="papers/c10-sst-2027.pdf" data-y="2027">Model 2027</button><button class="ybtn" data-f="papers/c10-sst-2026.pdf" data-y="2026">2026</button><button class="ybtn" data-f="papers/c10-sst-2025.pdf" data-y="2025">2025</button><button class="ybtn lock" data-y="2024" onclick="unlockPay(2024,'sst')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2023" onclick="unlockPay(2023,'sst')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2022" onclick="unlockPay(2022,'sst')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button></div></div>
-    <div class="scard"><div class="sname">Sanskrit</div><div class="stags"><span class="tag">Class 10</span><span class="tag tagb">Hindi + English</span></div><div class="srow"><button class="ybtn" data-f="papers/c10-sanskrit-2027.pdf" data-y="2027">Model 2027</button><button class="ybtn" data-f="papers/c10-sanskrit-2026.pdf" data-y="2026">2026</button><button class="ybtn" data-f="papers/c10-sanskrit-2025.pdf" data-y="2025">2025</button><button class="ybtn lock" data-y="2024" onclick="unlockPay(2024,'sanskrit')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2023" onclick="unlockPay(2023,'sanskrit')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2022" onclick="unlockPay(2022,'sanskrit')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button></div></div>
-    <div class="scard"><div class="sname">Computer</div><div class="stags"><span class="tag">Class 10</span><span class="tag tagb">Hindi + English</span></div><div class="srow"><button class="ybtn" data-f="papers/c10-computer-2027.pdf" data-y="2027">Model 2027</button><button class="ybtn" data-f="papers/c10-computer-2026.pdf" data-y="2026">2026</button><button class="ybtn" data-f="papers/c10-computer-2025.pdf" data-y="2025">2025</button><button class="ybtn lock" data-y="2024" onclick="unlockPay(2024,'computer')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2023" onclick="unlockPay(2023,'computer')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2022" onclick="unlockPay(2022,'computer')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button></div></div>
+
+  <h2 class="sec-h">Previous Year Papers &middot; 2025 &amp; 2026 Free</h2>
+  <p class="sub">Last two years ke exam papers, turant PDF download. Har subject Hindi aur English medium dono.</p>
+  <h3 class="cls-h">Class 10</h3>
+  <div class="grid"><div class="scard"><div class="sname">Hindi</div><div class="stags"><span class="tag">Class 10</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c10-hindi-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c10-hindi-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">English</div><div class="stags"><span class="tag">Class 10</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c10-english-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c10-english-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Mathematics</div><div class="stags"><span class="tag">Class 10</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c10-math-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c10-math-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Science</div><div class="stags"><span class="tag">Class 10</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c10-science-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c10-science-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Social Science</div><div class="stags"><span class="tag">Class 10</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c10-sst-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c10-sst-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Sanskrit</div><div class="stags"><span class="tag">Class 10</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c10-sanskrit-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c10-sanskrit-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Computer</div><div class="stags"><span class="tag">Class 10</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c10-computer-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c10-computer-2026.pdf','2026')">2026</button></div></div></div>
+  <h3 class="cls-h">Class 12</h3>
+  <div class="grid"><div class="scard"><div class="sname">Hindi</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c12-hindi-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c12-hindi-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">English</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c12-english-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c12-english-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Physics</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c12-physics-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c12-physics-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Chemistry</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c12-chemistry-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c12-chemistry-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Biology</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c12-biology-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c12-biology-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Mathematics</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c12-math-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c12-math-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Accountancy</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c12-accounts-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c12-accounts-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Business Studies</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c12-business-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c12-business-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Economics</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c12-economics-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c12-economics-2026.pdf','2026')">2026</button></div></div><div class="scard"><div class="sname">Computer</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Free</span></div><div class="srow"><button class="ybtn" onclick="dlFree('papers/c12-computer-2025.pdf','2025')">2025</button><button class="ybtn" onclick="dlFree('papers/c12-computer-2026.pdf','2026')">2026</button></div></div></div>
+
+  <div class="unlockbox">
+    <b>Unlock to Access All</b>
+    <p>2024, 2023, 2022 ke exam papers &middot; English Medium &middot; har ek subject ka PDF. Ek baar &#8377;59, teeno saal ke sabhi papers unlock.</p>
+    <button class="bigbtn" onclick="unlockPay('2022-24','all subjects')">Unlock to Access All &middot; &#8377;59</button>
   </div>
-  <div class="grid" id="g12" style="display:none">
-    <div class="scard"><div class="sname">Hindi</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Hindi + English</span></div><div class="srow"><button class="ybtn" data-f="papers/c12-hindi-2027.pdf" data-y="2027">Model 2027</button><button class="ybtn" data-f="papers/c12-hindi-2026.pdf" data-y="2026">2026</button><button class="ybtn" data-f="papers/c12-hindi-2025.pdf" data-y="2025">2025</button><button class="ybtn lock" data-y="2024" onclick="unlockPay(2024,'hindi')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2023" onclick="unlockPay(2023,'hindi')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2022" onclick="unlockPay(2022,'hindi')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button></div></div>
-    <div class="scard"><div class="sname">English</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Hindi + English</span></div><div class="srow"><button class="ybtn" data-f="papers/c12-english-2027.pdf" data-y="2027">Model 2027</button><button class="ybtn" data-f="papers/c12-english-2026.pdf" data-y="2026">2026</button><button class="ybtn" data-f="papers/c12-english-2025.pdf" data-y="2025">2025</button><button class="ybtn lock" data-y="2024" onclick="unlockPay(2024,'english')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2023" onclick="unlockPay(2023,'english')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2022" onclick="unlockPay(2022,'english')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button></div></div>
-    <div class="scard"><div class="sname">Physics</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Hindi + English</span></div><div class="srow"><button class="ybtn" data-f="papers/c12-physics-2027.pdf" data-y="2027">Model 2027</button><button class="ybtn" data-f="papers/c12-physics-2026.pdf" data-y="2026">2026</button><button class="ybtn" data-f="papers/c12-physics-2025.pdf" data-y="2025">2025</button><button class="ybtn lock" data-y="2024" onclick="unlockPay(2024,'physics')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2023" onclick="unlockPay(2023,'physics')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2022" onclick="unlockPay(2022,'physics')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button></div></div>
-    <div class="scard"><div class="sname">Chemistry</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Hindi + English</span></div><div class="srow"><button class="ybtn" data-f="papers/c12-chemistry-2027.pdf" data-y="2027">Model 2027</button><button class="ybtn" data-f="papers/c12-chemistry-2026.pdf" data-y="2026">2026</button><button class="ybtn" data-f="papers/c12-chemistry-2025.pdf" data-y="2025">2025</button><button class="ybtn lock" data-y="2024" onclick="unlockPay(2024,'chemistry')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2023" onclick="unlockPay(2023,'chemistry')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2022" onclick="unlockPay(2022,'chemistry')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button></div></div>
-    <div class="scard"><div class="sname">Biology</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Hindi + English</span></div><div class="srow"><button class="ybtn" data-f="papers/c12-biology-2027.pdf" data-y="2027">Model 2027</button><button class="ybtn" data-f="papers/c12-biology-2026.pdf" data-y="2026">2026</button><button class="ybtn" data-f="papers/c12-biology-2025.pdf" data-y="2025">2025</button><button class="ybtn lock" data-y="2024" onclick="unlockPay(2024,'biology')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2023" onclick="unlockPay(2023,'biology')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2022" onclick="unlockPay(2022,'biology')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button></div></div>
-    <div class="scard"><div class="sname">Mathematics</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Hindi + English</span></div><div class="srow"><button class="ybtn" data-f="papers/c12-math-2027.pdf" data-y="2027">Model 2027</button><button class="ybtn" data-f="papers/c12-math-2026.pdf" data-y="2026">2026</button><button class="ybtn" data-f="papers/c12-math-2025.pdf" data-y="2025">2025</button><button class="ybtn lock" data-y="2024" onclick="unlockPay(2024,'math')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2023" onclick="unlockPay(2023,'math')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2022" onclick="unlockPay(2022,'math')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button></div></div>
-    <div class="scard"><div class="sname">Accountancy</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Hindi + English</span></div><div class="srow"><button class="ybtn" data-f="papers/c12-accounts-2027.pdf" data-y="2027">Model 2027</button><button class="ybtn" data-f="papers/c12-accounts-2026.pdf" data-y="2026">2026</button><button class="ybtn" data-f="papers/c12-accounts-2025.pdf" data-y="2025">2025</button><button class="ybtn lock" data-y="2024" onclick="unlockPay(2024,'accounts')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2023" onclick="unlockPay(2023,'accounts')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2022" onclick="unlockPay(2022,'accounts')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button></div></div>
-    <div class="scard"><div class="sname">Business Studies</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Hindi + English</span></div><div class="srow"><button class="ybtn" data-f="papers/c12-business-2027.pdf" data-y="2027">Model 2027</button><button class="ybtn" data-f="papers/c12-business-2026.pdf" data-y="2026">2026</button><button class="ybtn" data-f="papers/c12-business-2025.pdf" data-y="2025">2025</button><button class="ybtn lock" data-y="2024" onclick="unlockPay(2024,'business')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2023" onclick="unlockPay(2023,'business')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2022" onclick="unlockPay(2022,'business')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button></div></div>
-    <div class="scard"><div class="sname">Economics</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Hindi + English</span></div><div class="srow"><button class="ybtn" data-f="papers/c12-economics-2027.pdf" data-y="2027">Model 2027</button><button class="ybtn" data-f="papers/c12-economics-2026.pdf" data-y="2026">2026</button><button class="ybtn" data-f="papers/c12-economics-2025.pdf" data-y="2025">2025</button><button class="ybtn lock" data-y="2024" onclick="unlockPay(2024,'economics')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2023" onclick="unlockPay(2023,'economics')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2022" onclick="unlockPay(2022,'economics')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button></div></div>
-    <div class="scard"><div class="sname">Computer</div><div class="stags"><span class="tag">Class 12</span><span class="tag tagb">Hindi + English</span></div><div class="srow"><button class="ybtn" data-f="papers/c12-computer-2027.pdf" data-y="2027">Model 2027</button><button class="ybtn" data-f="papers/c12-computer-2026.pdf" data-y="2026">2026</button><button class="ybtn" data-f="papers/c12-computer-2025.pdf" data-y="2025">2025</button><button class="ybtn lock" data-y="2024" onclick="unlockPay(2024,'computer')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2023" onclick="unlockPay(2023,'computer')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button><button class="ybtn lock" data-y="2022" onclick="unlockPay(2022,'computer')" title="Unlock 59 rupees me"><span class="lk"></span>&#8377;59</button></div></div>
-  </div>
+
   <div class="ttcard">
     <div class="ttic">TT</div>
     <div>
       <b>UP Board Exam Time Table 2027</b>
-      <p>Parikha time table, subject-wise schedule aur पूरा timetable PDF. Board jaise hi jari karega, yahan sabse pehle.</p>
+      <p>Parikha time table, subject-wise schedule aur poori timetable PDF. Board jaise hi jari karega, yahan sabse pehle.</p>
     </div>
     <span class="soon">Coming Soon</span>
   </div>
   <div class="note"><b>Note:</b> papers abhi upload ho rahe hain, sabhi PDF jald hi yahan mil jayenge. Kisi bhi paper ya subject ki request ke liye <a href="index.html#request">Request page</a> par message chhod dein.</div>
-</div>
 <div class="foot">DS Tech Studio &middot; UP Board Model Paper 2027 &middot; www.dstechstudio.vercel.app</div>
 <div id="payModal" role="dialog" aria-modal="true">
   <div class="pcard">
@@ -143,10 +150,30 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,11,11,.92);backdrop-f
 </div>
 <div id="toast"></div>
 <script>
-var g10=document.getElementById("g10"),g12=document.getElementById("g12"),b10=document.getElementById("b10"),b12=document.getElementById("b12");
-b10.addEventListener("click",function(){g10.style.display="grid";g12.style.display="none";b10.classList.add("on");b12.classList.remove("on");});
-b12.addEventListener("click",function(){g12.style.display="grid";g10.style.display="none";b12.classList.add("on");b10.classList.remove("on");});
 var tt=null;function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show")},3200);}
+var SUB10=["hindi","english","math","science","sst","sanskrit","computer"];
+var SUB12=["hindi","english","physics","chemistry","biology","math","accounts","business","economics","computer"];
+function dlOne(f,y,okcb){
+  fetch(f,{method:"HEAD"}).then(function(r){
+    if(r.ok){var a=document.createElement("a");a.href=f;a.download="";document.body.appendChild(a);a.click();a.remove();okcb(true);}
+    else okcb(false);
+  }).catch(function(){okcb(false);});
+}
+function dlFree(f,y){dlOne(f,y,function(g){if(!g)toast(y+" ka paper coming soon, jald hi upload hoga");});}
+function dlAll(cls,med){
+  var all=cls==="c10"?SUB10:SUB12;
+  var subs=all.filter(function(x){return x===med||(x!=="hindi"&&x!=="english");});
+  var i=0,ok=0;
+  toast("Download shuru, thoda rukein");
+  (function next(){
+    if(i>=subs.length){
+      if(ok===0)toast("2027 ke papers abhi upload ho rahe hain, jald hi mil jayenge");
+      else toast(ok+" subjects ke paper download ho gaye");
+      return;
+    }
+    dlOne("papers/"+cls+"-"+subs[i]+"-2027.pdf","2027",function(g){if(g)ok++;i++;setTimeout(next,450);});
+  })();
+}
 var UPI_ID="dsrajput437374-1@oksbi";
 function unlockPay(y,slug){
   var m=document.getElementById("payModal");
@@ -173,15 +200,6 @@ function payDone(){
   if(!w)toast("WhatsApp khol kar payment screenshot bhejein");
   payClose();
 }
-document.querySelectorAll(".ybtn:not(.lock)").forEach(function(b){
-  b.addEventListener("click",function(){
-    var f=b.getAttribute("data-f");var y=b.getAttribute("data-y");
-    fetch(f,{method:"HEAD"}).then(function(r){
-      if(r.ok){var a=document.createElement("a");a.href=f;a.download="";document.body.appendChild(a);a.click();a.remove();toast("Download shuru ho gaya");}
-      else{toast(y+" ka paper coming soon, jald hi upload hoga");}
-    }).catch(function(){toast(y+" ka paper coming soon, jald hi upload hoga");});
-  });
-});
 </script>
 </body>
 </html>
