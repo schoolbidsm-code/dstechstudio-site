@@ -1134,8 +1134,8 @@ var gn=document.querySelector('#gate .gnote');if(gn)gn.textContent='BUILD \u00b7
 #mpPop .mpX:hover{background:rgba(255,255,255,.25)}
 @media(max-width:640px){#mpPop .mpX{width:38px;height:38px;font-size:18px;top:6px;right:6px}}
 </style>
-<div id="plPop"><div class="plCard" id="plCard"><button class="plX" id="plX" aria-label="Close">&#215;</button><img src="imagelab-popup.webp" alt="Divyansh ImageLab - Photo Editing and Image Tools" draggable="false"></div></div>
-<div id="mpPop"><div class="mpCard" id="mpCard"><a href="model-papers.html" target="_blank" rel="noopener" aria-label="Open UP Board Model Papers"><img src="modelpaper-popup.png?v=2" alt="UP Board Model Papers Class 10 and 12 - Previous 5 years papers and latest 2027 model paper, English and Hindi medium, free download" draggable="false"></a><button class="mpX" id="mpX" aria-label="Close" type="button">&#215;</button></div></div>
+<div id="plPop"><div class="plCard" id="plCard"><button class="plX" id="plX" aria-label="Close" type="button" onclick="this.closest('#plPop').style.display='none'">&#215;</button><img src="imagelab-popup.webp" alt="Divyansh ImageLab - Photo Editing and Image Tools" draggable="false"></div></div>
+<div id="mpPop"><div class="mpCard" id="mpCard"><a href="model-papers.html" target="_blank" rel="noopener" aria-label="Open UP Board Model Papers"><img src="modelpaper-popup.png?v=2" alt="UP Board Model Papers Class 10 and 12 - Previous 5 years papers and latest 2027 model paper, English and Hindi medium, free download" draggable="false"></a><button class="mpX" id="mpX" aria-label="Close" type="button" onclick="this.closest('#mpPop').style.display='none'">&#215;</button></div></div>
 <script>
 function showImageLabPop(){var p=document.getElementById("plPop");if(p){p.style.display="flex";}}
 (function(){var p=document.getElementById("plPop");if(!p)return;
@@ -1292,9 +1292,7 @@ $("appGo").onclick=function(){if(authed()){location.href="https://huggingface.co
   })();
 var APP_POPUP_TIMES=["09:00","14:00","19:00"];
 (function(){if(!APP_POPUP_TIMES.length)return;var now=new Date(),key="appPop"+now.toDateString();var mins=now.getHours()*60+now.getMinutes();var win=null;APP_POPUP_TIMES.forEach(function(t){var q=t.split(":"),m=(+q[0])*60+(+q[1]);if(mins>=m&&mins<m+60)win=t;});if(!win)return;var shown=[];try{shown=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}if(shown.indexOf(win)>=0)return;shown.push(win);try{localStorage.setItem(key,JSON.stringify(shown))}catch(e){}showImageLabPop();})();
-(function(){var p=document.getElementById("mpPop");if(!p)return;var im=p.querySelector("img"),shown=false;function mpShow(){if(shown)return;shown=true;p.style.display="flex";}
-function arm(){if(!im){mpShow();return;}if(im.complete&&im.naturalWidth>0){mpShow();return;}im.addEventListener("load",mpShow);setTimeout(function(){if(im.complete&&im.naturalWidth>0)mpShow();},6000);}
-arm();
+(function(){var p=document.getElementById("mpPop");if(!p)return;var KEY="mpPop"+new Date().toDateString(),mins=new Date().getHours()*60+new Date().getMinutes(),win=null;["09:00","14:00","19:00"].forEach(function(t){var q=t.split(":"),m=(+q[0])*60+(+q[1]);if(mins>=m&&mins<m+60)win=t;});if(!win)return;var shown=[];try{shown=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}if(shown.indexOf(win)>=0)return;shown.push(win);try{localStorage.setItem(KEY,JSON.stringify(shown))}catch(e){}var im=p.querySelector("img");function mpShow(){p.style.display="flex";}if(!im){mpShow();return;}if(im.complete&&im.naturalWidth>0){mpShow();return;}im.addEventListener("load",mpShow);setTimeout(function(){if(im.complete&&im.naturalWidth>0)mpShow();},6000);})();
 document.getElementById("mpX").addEventListener("click",function(e){e.stopPropagation();e.preventDefault();p.style.display="none";});
 })();
 })();
@@ -1316,5 +1314,6 @@ body{background:radial-gradient(1200px 600px at 75% -10%,rgba(139,13,26,.45),tra
 #fbCard,#appCard{background:#38191e!important}
 img{filter:brightness(1.12) saturate(1.05)}
 </style>
+<script>setTimeout(function(){var L=document.getElementById("dsLoader");if(L){L.style.display="none";L.classList.add("out");}},8000);</script>
 </body>
 </html>
