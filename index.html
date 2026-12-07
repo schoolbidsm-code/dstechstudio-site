@@ -98,7 +98,7 @@ input,select,textarea{font-family:'Plus Jakarta Sans',sans-serif}
 nav{position:sticky;top:0;z-index:50;background:rgba(18,6,8,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .navin{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
 .navbrand{display:flex;align-items:center;gap:12px}
-.navbrand img{height:52px;border-radius:50%;box-shadow:0 0 26px rgba(233,180,76,.55);filter:brightness(1.15) saturate(1.15)}
+.navbrand img{height:44px;border-radius:50%;box-shadow:0 0 18px rgba(233,180,76,.35)}
 .navbrand b{font-family:'Sora',sans-serif;font-size:19px;font-weight:800;letter-spacing:.3px}
 .navbrand span{display:block;font-size:10.5px;color:#d98a8c;letter-spacing:2px;text-transform:uppercase;font-weight:600}
 .navlinks{display:flex;gap:20px}
@@ -138,7 +138,7 @@ h1{font-size:clamp(34px,5.4vw,58px);line-height:1.1;font-weight:800;letter-spaci
 /* sections visible to everyone */
 .secin{max-width:1150px;margin:auto;padding:70px 20px}
 .sec{position:relative;overflow:clip}
-.sec::before{content:"";position:absolute;inset:0;background-size:cover;background-position:center;opacity:.38;filter:brightness(1.25);z-index:0;pointer-events:none}
+.sec::before{content:"";position:absolute;inset:0;background-size:cover;background-position:center;opacity:.2;z-index:0;pointer-events:none}
 .sec::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,11,11,.94),rgba(11,11,11,.7) 50%,rgba(11,11,11,.96))}
 .secin{position:relative;z-index:2}
 #services::before{background-image:url(https://schoolbidsm-code.github.io/dstechstudio-site/bg-grid.jpg)}
@@ -146,9 +146,9 @@ h1{font-size:clamp(34px,5.4vw,58px);line-height:1.1;font-weight:800;letter-spaci
 #process::before{background-image:url(https://schoolbidsm-code.github.io/dstechstudio-site/bg-mandala.jpg)}
 #iot::before{background-image:url(https://schoolbidsm-code.github.io/dstechstudio-site/bg-leaves.jpg)}
 #phototools::before{background-image:url(https://schoolbidsm-code.github.io/dstechstudio-site/bg-leaves.jpg)}
-#home{position:relative;overflow:clip;background:linear-gradient(rgba(11,11,11,.88),rgba(11,11,11,.95)),url(https://schoolbidsm-code.github.io/dstechstudio-site/bg-silk.jpg) center/cover;background-color:#0B0B0B}
-#home::before{content:none}
-#home::after{content:none}
+#home{position:relative;overflow:clip}
+#home::before{content:"";position:absolute;inset:0;background:url(https://schoolbidsm-code.github.io/dstechstudio-site/bg-silk.jpg) center/cover;opacity:.25;z-index:0;pointer-events:none}
+#home::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,11,11,.55),rgba(11,11,11,.92))}
 .wrap{position:relative;z-index:2}
 .kicker{display:inline-block;color:#d98a8c;font-size:12.5px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px}
 .sec-h{text-shadow:0 1px 0 #2C0F12,0 2px 0 #1a090b,0 3px 0 rgba(0,0,0,.35),0 7px 20px rgba(139,13,26,.5)}
@@ -259,11 +259,14 @@ footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;colo
 @media(max-width:840px){.fld input,.fld select,.fld textarea{font-size:16px}}
 
 /* v3 violet glass redesign */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(14,7,9,.72),rgba(16,8,10,.78)),url(bg-silk.jpg) center/cover fixed no-repeat;}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+background:radial-gradient(700px 500px at 12% -5%,rgba(200,35,47,.22),transparent 60%),
+radial-gradient(800px 600px at 95% 15%,rgba(224,87,95,.14),transparent 60%),
+radial-gradient(900px 700px at 50% 110%,rgba(139,13,26,.18),transparent 65%)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
 background-image:linear-gradient(rgba(245,242,237,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(245,242,237,.05) 1px,transparent 1px);
 background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%)}
-.pjcard,.svcard,.pcard,.ct{background:rgba(255,255,255,.075)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px!important}
+.pjcard,.svcard,.pcard,.ct{background:rgba(255,255,255,.045)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px!important}
 .btn{border-radius:14px!important}
 .gradtxt{background:none!important;color:#E9B44C!important;-webkit-text-fill-color:#E9B44C!important;text-fill-color:#E9B44C!important}
 .sec-h{font-family:'Space Grotesk',sans-serif;letter-spacing:-.5px}
@@ -337,21 +340,21 @@ background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%
 body{background:radial-gradient(1200px 600px at 75% -10%,rgba(139,13,26,.38),transparent 60%),radial-gradient(900px 520px at 8% 108%,rgba(107,30,35,.45),transparent 60%),linear-gradient(180deg,#1e090c,#160608 55%,#100506)!important}
 
 body{padding-bottom:92px}
-.herostrip img,.iotcard img,.gal img,.heroimg img,.pjcard img,.svcard img{filter:saturate(1.2) brightness(1.09)}
 /* DS loader */
 #dsLoader{position:fixed;inset:0;z-index:100000;background:radial-gradient(640px 460px at 50% 40%,rgba(139,13,26,.38),rgba(11,11,11,0) 68%),#0B0B0B;display:flex;align-items:center;justify-content:center;transition:opacity .6s}
 #dsLoader.out{opacity:0;pointer-events:none}
 .dsl-in{display:flex;flex-direction:column;align-items:center;gap:20px}
-.dsl-logo{width:110px;height:110px;border-radius:50%;box-shadow:0 0 70px rgba(233,180,76,.45),0 0 150px rgba(139,13,26,.55);animation:dsLogoSpin 4.5s linear infinite}
-.dsl-ring{width:134px;height:134px;margin-top:-126px;border-radius:50%;border:4px solid rgba(233,180,76,.16);border-top-color:#E9B44C;border-right-color:rgba(233,180,76,.55);animation:dsSpin 1s linear infinite}
+.dsl-wrap{position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center}
+.dsl-logo{width:112px;height:112px;border-radius:50%;box-shadow:0 0 70px rgba(233,180,76,.45),0 0 150px rgba(139,13,26,.55);animation:dsLogoSpin 4.5s linear infinite}
+.dsl-ring{position:absolute;inset:0;width:150px;height:150px;border-radius:50%;border:4px solid rgba(233,180,76,.16);border-top-color:#E9B44C;border-right-color:rgba(233,180,76,.55);animation:dsSpin 1s linear infinite}
 @keyframes dsSpin{to{transform:rotate(360deg)}}
 .dsl-ring i:nth-child(3){transform:rotate(60deg) translateY(-40px);animation-delay:-0.8250s}.dsl-ring i:nth-child(4){transform:rotate(90deg) translateY(-40px);animation-delay:-0.7333s}.dsl-ring i:nth-child(5){transform:rotate(120deg) translateY(-40px);animation-delay:-0.6417s}.dsl-ring i:nth-child(6){transform:rotate(150deg) translateY(-40px);animation-delay:-0.5500s}.dsl-ring i:nth-child(7){transform:rotate(180deg) translateY(-40px);animation-delay:-0.4583s}.dsl-ring i:nth-child(8){transform:rotate(210deg) translateY(-40px);animation-delay:-0.3667s}.dsl-ring i:nth-child(9){transform:rotate(240deg) translateY(-40px);animation-delay:-0.2750s}.dsl-ring i:nth-child(10){transform:rotate(270deg) translateY(-40px);animation-delay:-0.1833s}.dsl-ring i:nth-child(11){transform:rotate(300deg) translateY(-40px);animation-delay:-0.0917s}.dsl-ring i:nth-child(12){transform:rotate(330deg) translateY(-40px);animation-delay:-0.0000s}
 70%,100%{opacity:.12}}
 @keyframes dsLogoSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.dsl-bar{position:relative;width:240px;height:10px}
+.dsl-bar{position:relative;width:200px;height:10px}
 .dsl-track{position:absolute;inset:0;border-radius:999px;border:1px solid rgba(233,180,76,.5);background:rgba(233,180,76,.08);overflow:hidden}
 #dslFill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:linear-gradient(90deg,#8B0D1A,#E9B44C);transition:width .18s}
-#dslPct{position:absolute;top:-28px;right:0;font-size:12px;color:#E9B44C;font-weight:700;letter-spacing:1px}
+#dslPct{position:absolute;top:-28px;left:50%;transform:translateX(-50%);font-size:12px;color:#E9B44C;font-weight:700;letter-spacing:1px}
 .dsl-txt{font-size:14px;letter-spacing:6px;color:rgba(245,242,237,.92);font-weight:600}
 .dsl-txt i{font-style:normal;display:inline-block;animation:dsBlink 1.2s infinite}
 .dsl-txt i:nth-child(2){animation-delay:.2s}.dsl-txt i:nth-child(3){animation-delay:.4s}
@@ -374,25 +377,6 @@ body{padding-bottom:92px}
 @keyframes dsGlow{0%,100%{box-shadow:0 10px 30px rgba(201,139,45,.35)}50%{box-shadow:0 10px 36px rgba(233,180,76,.6)}}
 @media(max-width:640px){#dsBar{bottom:10px;padding:8px 10px}#dsBar a{padding:5px 9px}}
 html:not(.dsapp) #dsLoader,html:not(.dsapp) #dsBar{display:none!important}
-
-/* 7 Dec: mobile hero tighten (phoole-phaila fix) */
-@media(max-width:880px){
-  .wrap{padding:34px 16px}
-  .secin{padding:38px 16px}
-  .hero{gap:16px}
-  h1{font-size:clamp(26px,7.4vw,33px);line-height:1.14;letter-spacing:-.3px}
-  .tagchip{margin-bottom:10px;font-size:11.5px;padding:5px 13px}
-  .hero p{font-size:14.5px;line-height:1.55;margin:10px 0 14px}
-  .btns{gap:10px}
-  .btn{padding:12px 20px;font-size:14px;border-radius:11px}
-  .heroimg img{border-radius:16px}
-  .heroline{font-size:.8em;margin-top:4px}
-  .stats{margin-top:22px;gap:10px}
-  .stat{padding:13px;border-radius:15px}
-  .stat b{font-size:22px}
-  .herostrip{margin-top:14px;gap:8px}
-  .herostrip img{width:106px;height:76px;border-radius:12px}
-}
 </style>
 <meta name="description" content="DS Tech Studio: website design, video editing, IoT projects and digital solutions. Get your professional website built at an affordable price.">
 <meta property="og:title" content="DS Tech Studio | Digital Solutions">
@@ -401,9 +385,9 @@ html:not(.dsapp) #dsLoader,html:not(.dsapp) #dsBar{display:none!important}
 </head>
 <body>
 <div id="dsLoader"><div class="dsl-in">
-<img src="logo.png?v=4" alt="DS Tech Studio" class="dsl-logo">
+<div class="dsl-wrap"><img src="logo.png?v=4" alt="DS Tech Studio" class="dsl-logo">
 <div class="dsl-ring"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="dsl-bar"><span class="dsl-track"><span id="dslFill"></span></span><b id="dslPct">0%</b></div>
+<div class="dsl-bar"><span class="dsl-track"><span id="dslFill"></span></span><b id="dslPct">0%</b></div></div>
 <div class="dsl-txt">LOADING<i>.</i><i>.</i><i>.</i></div>
 </div></div>
 <div class="bgfx"><div class="gridfx"></div></div>
@@ -729,7 +713,7 @@ html:not(.dsapp) #dsLoader,html:not(.dsapp) #dsBar{display:none!important}
   </div>
 </div></section>
 
-<footer>DS Tech Studio &middot; <b>Digital Solutions</b><br>Web &middot; Media &middot; Design &middot; Automation &middot; IoT Projects<br><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAACQ0lEQVR4nO3bQW7EIAwFUEssciyOlhwtx2KBhhbMN86M1MbTzu6jqK0yfl192YFoROJrb1hFZGuH3awiaX5yimQre5CQBElB2EqvPLZ++4Dtqvbfuc6yTEISJ/vI5D5i2etHLJVkzWQd18gqCclfiMWyt8GEYq0kIfkPMhugXqh5tiQkcaLLisUe4dD65IeJTELyK2lYZakZS39ZGQlJkDyvbcxWQSbTuF6qSEjuk90y2S7rsKlanR03SUhipMzdwbpw09aJ8fpt24OE5B3SDFr9CKQeqdl49bEkIblJbKoemK1G+kqoTCucJCQhso+8aeWCOl7TevF0qhUSkrdIwSmHNkD/r7S4IsMJu1cSkttE/GObHa+5bYJWzsGqP0lIQkTQ9Jzt3a+6yrFyXROZhCRAtvnefD68+U2ovQ5AA1xJJiH5JNnbSu8hrnmaSq4eQ5yE5D5Zu4mywjm7pZ301hVOSzIJyV1yzWSzlArKxJ3FPQ1xEpKbBGmc7Q7rVFVfJjIJSYRovcg1mdhZWFm+TmQSkgApl9kqpnx0tfW5l1wkJCGiTe8Ylao6x2NbQ2XGTRKSMGlu2YkcOl52H/Y7DxKSGPHL7IxoWxtSsW0pCUmQWJnuFMQ6G/ae2f628UpCEiI42djdZqEr2xc0N2rr85dZSEjukB2Z9BFdO1A8yE1IQvI3cmyrB8rrbtRvE0hI3iBavK0Qij25oROeJCRxomvG0g7Z3PObjCF7pnXcQUISIA0L+fTHHeJO1awNkpB8msTXF6lEYEGSAuAXAAAAAElFTkSuQmCC" alt="Scan to download the DS Tech Studio app" style="width:140px;height:140px;border-radius:14px;background:#fff;padding:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:block;margin:12px auto 8px"><a href="https://huggingface.co/spaces/dstechstudio/site/resolve/main/DStechStudio-v1.5d.zip?download=true" id="dlApk" style="color:#c8232f;font-weight:700;text-decoration:none">Download App (Android)</a><br><span style="font-size:12px;color:#cfd8e3">Scan the QR to download the app</span></footer>
+<footer>DS Tech Studio &middot; <b>Digital Solutions</b><br>Web &middot; Media &middot; Design &middot; Automation &middot; IoT Projects<br><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAACQ0lEQVR4nO3bQW7EIAwFUEssciyOlhwtx2KBhhbMN86M1MbTzu6jqK0yfl192YFoROJrb1hFZGuH3awiaX5yimQre5CQBElB2EqvPLZ++4Dtqvbfuc6yTEISJ/vI5D5i2etHLJVkzWQd18gqCclfiMWyt8GEYq0kIfkPMhugXqh5tiQkcaLLisUe4dD65IeJTELyK2lYZakZS39ZGQlJkDyvbcxWQSbTuF6qSEjuk90y2S7rsKlanR03SUhipMzdwbpw09aJ8fpt24OE5B3SDFr9CKQeqdl49bEkIblJbKoemK1G+kqoTCucJCQhso+8aeWCOl7TevF0qhUSkrdIwSmHNkD/r7S4IsMJu1cSkttE/GObHa+5bYJWzsGqP0lIQkTQ9Jzt3a+6yrFyXROZhCRAtvnefD68+U2ovQ5AA1xJJiH5JNnbSu8hrnmaSq4eQ5yE5D5Zu4mywjm7pZ301hVOSzIJyV1yzWSzlArKxJ3FPQ1xEpKbBGmc7Q7rVFVfJjIJSYRovcg1mdhZWFm+TmQSkgApl9kqpnx0tfW5l1wkJCGiTe8Ylao6x2NbQ2XGTRKSMGlu2YkcOl52H/Y7DxKSGPHL7IxoWxtSsW0pCUmQWJnuFMQ6G/ae2f628UpCEiI42djdZqEr2xc0N2rr85dZSEjukB2Z9BFdO1A8yE1IQvI3cmyrB8rrbtRvE0hI3iBavK0Qij25oROeJCRxomvG0g7Z3PObjCF7pnXcQUISIA0L+fTHHeJO1awNkpB8msTXF6lEYEGSAuAXAAAAAElFTkSuQmCC" alt="Scan to download the DS Tech Studio app" style="width:140px;height:140px;border-radius:14px;background:#fff;padding:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:block;margin:12px auto 8px"><a href="https://schoolbidsm-code.github.io/dstechstudio-site/DStechStudio-v1.6.apk" id="dlApk" style="color:#c8232f;font-weight:700;text-decoration:none">Download App (Android)</a><br><span style="font-size:12px;color:#cfd8e3">Scan the QR to download the app</span></footer>
 </main>
 
 <script>
@@ -1126,8 +1110,16 @@ var gn=document.querySelector('#gate .gnote');if(gn)gn.textContent='BUILD \u00b7
 #plPop .plX{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(10,12,25,.65);color:#fff;font-size:19px;font-weight:700;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 #plPop .plX:hover{background:rgba(255,255,255,.22)}
 @keyframes plIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+#mpPop{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;background:rgba(5,8,20,.78);backdrop-filter:blur(5px);padding:16px}
+#mpPop .mpCard{position:relative;max-width:760px;width:100%;border-radius:24px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6);animation:plIn .25s ease}
+#mpPop .mpCard a{display:block;cursor:pointer}
+#mpPop .mpCard img{display:block;width:100%;height:auto}
+#mpPop .mpX{position:absolute;top:10px;right:10px;width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(10,12,25,.72);color:#fff;font-size:22px;font-weight:700;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:2}
+#mpPop .mpX:hover{background:rgba(255,255,255,.25)}
+@media(max-width:640px){#mpPop .mpX{width:38px;height:38px;font-size:18px;top:6px;right:6px}}
 </style>
-<div id="plPop"><div class="plCard" id="plCard"><button class="plX" id="plX" aria-label="Close" type="button" onclick="this.closest('#plPop').style.display='none'">&#215;</button><img src="imagelab-popup.webp" alt="Divyansh ImageLab - Photo Editing and Image Tools" draggable="false"></div></div>
+<div id="plPop"><div class="plCard" id="plCard"><button class="plX" id="plX" aria-label="Close">&#215;</button><img src="imagelab-popup.webp" alt="Divyansh ImageLab - Photo Editing and Image Tools" draggable="false"></div></div>
+<div id="mpPop"><div class="mpCard" id="mpCard"><a href="model-papers.html" target="_blank" rel="noopener" aria-label="Open UP Board Model Papers"><img src="modelpaper-popup.png?v=2" alt="UP Board Model Papers Class 10 and 12 - Previous 5 years papers and latest 2027 model paper, English and Hindi medium, free download" draggable="false"></a><button class="mpX" id="mpX" aria-label="Close" type="button">&#215;</button></div></div>
 <script>
 function showImageLabPop(){var p=document.getElementById("plPop");if(p){p.style.display="flex";}}
 (function(){var p=document.getElementById("plPop");if(!p)return;
@@ -1246,7 +1238,7 @@ $("ptGateBtn").onclick=function(){pendAction=null;openGate({title:"Login Require
 $("dlApk").addEventListener("click",function(e){if(!authed()){e.preventDefault();pendAction=null;openGate({title:"Login Required",sub:"Please log in to download the app"});}});
 $("gateClose").onclick=function(){$("gate").style.display="none";$("gate").classList.remove("open");pendAction=null;};
 $("appX").onclick=function(){$("appPop").style.display="none";};
-$("appGo").onclick=function(){if(authed()){location.href="https://huggingface.co/spaces/dstechstudio/site/resolve/main/DStechStudio-v1.5d.zip?download=true";}else{pendAction=null;openGate({title:"Login Required",sub:"Please log in to download the app"});}};
+$("appGo").onclick=function(){if(authed()){location.href="https://schoolbidsm-code.github.io/dstechstudio-site/DStechStudio-v1.6.apk";}else{pendAction=null;openGate({title:"Login Required",sub:"Please log in to download the app"});}};
   /* Guest gate: any click on buttons/links/images asks to login first */
   (function(){
     document.addEventListener("click",function(e){
@@ -1284,6 +1276,11 @@ $("appGo").onclick=function(){if(authed()){location.href="https://huggingface.co
   })();
 var APP_POPUP_TIMES=["09:00","14:00","19:00"];
 (function(){if(!APP_POPUP_TIMES.length)return;var now=new Date(),key="appPop"+now.toDateString();var mins=now.getHours()*60+now.getMinutes();var win=null;APP_POPUP_TIMES.forEach(function(t){var q=t.split(":"),m=(+q[0])*60+(+q[1]);if(mins>=m&&mins<m+60)win=t;});if(!win)return;var shown=[];try{shown=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}if(shown.indexOf(win)>=0)return;shown.push(win);try{localStorage.setItem(key,JSON.stringify(shown))}catch(e){}showImageLabPop();})();
+(function(){var p=document.getElementById("mpPop");if(!p)return;var im=p.querySelector("img"),shown=false;var mk="mpPop"+(new Date().toDateString());try{if(localStorage.getItem(mk))return;}catch(e){}function mpShow(){if(shown)return;shown=true;p.style.display="flex";try{localStorage.setItem(mk,"1")}catch(e){}}
+function arm(){if(!im){mpShow();return;}if(im.complete&&im.naturalWidth>0){mpShow();return;}im.addEventListener("load",mpShow);setTimeout(function(){if(im.complete&&im.naturalWidth>0)mpShow();},6000);}
+arm();
+document.getElementById("mpX").addEventListener("click",function(e){e.stopPropagation();e.preventDefault();p.style.display="none";});
+})();
 })();
 </script>
 <nav id="dsBar" aria-label="Quick menu"><a href="#home" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5 M5 10v10h14V10"/></svg><span>Home</span></a><a href="#services" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Services</span></a><a href="model-papers.html" class="dsbfab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5 M8 7h7"/></svg><span>Papers</span></a><a href="#request" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13 M22 2 15 22l-4-9-9-4z"/></svg><span>Request</span></a><a href="#" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg><span>Login</span></a></nav>
@@ -1296,16 +1293,5 @@ var tv=0;var iv=setInterval(function(){tv=Math.min(92,tv+2+Math.random()*3);v+=(
 function done(){clearInterval(iv);f.style.width="100%";p.textContent="100%";setTimeout(function(){L.classList.add("out");setTimeout(function(){L.style.display="none";},650);},260);}
 function kick(){var el=Date.now()-t0;setTimeout(done,el<800?800-el:0);}
 if(document.readyState==="complete")kick();else{window.addEventListener("load",kick);setTimeout(done,2600);}
-})();</script><style id="fo-bright-boost">
-:root{--bg:#261014!important;--bg2:#3f1a20!important;--card:#38191e!important;--card2:#3f1a20!important;--txt:#fffaf4!important;--mut:#e0c5c1!important;--line:rgba(245,242,237,.22)!important}
-body{background:radial-gradient(1200px 600px at 75% -10%,rgba(139,13,26,.45),transparent 60%),radial-gradient(900px 520px at 8% 108%,rgba(107,30,35,.52),transparent 60%),linear-gradient(180deg,#33141a,#261014 55%,#1d0d10)!important}
-.fld input,.fld select,.fld textarea{background:#2b1216!important}
-#fbCard,#appCard{background:#38191e!important}
-img{filter:brightness(1.12) saturate(1.05)}
-#home h1,#home h1 span{color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important}
-#home .gradtxt{color:#F2BA57!important;-webkit-text-fill-color:#F2BA57!important;background:none!important}
-#home p{color:#F5F2ED!important}
-</style>
-<script>setTimeout(function(){var L=document.getElementById("dsLoader");if(L){L.style.display="none";L.classList.add("out");}},8000);</script>
-</body>
+})();</script></body>
 </html>
