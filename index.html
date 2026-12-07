@@ -374,6 +374,25 @@ body{padding-bottom:92px}
 @keyframes dsGlow{0%,100%{box-shadow:0 10px 30px rgba(201,139,45,.35)}50%{box-shadow:0 10px 36px rgba(233,180,76,.6)}}
 @media(max-width:640px){#dsBar{bottom:10px;padding:8px 10px}#dsBar a{padding:5px 9px}}
 html:not(.dsapp) #dsLoader,html:not(.dsapp) #dsBar{display:none!important}
+
+/* 7 Dec: mobile hero tighten (phoole-phaila fix) */
+@media(max-width:880px){
+  .wrap{padding:34px 16px}
+  .secin{padding:38px 16px}
+  .hero{gap:16px}
+  h1{font-size:clamp(26px,7.4vw,33px);line-height:1.14;letter-spacing:-.3px}
+  .tagchip{margin-bottom:10px;font-size:11.5px;padding:5px 13px}
+  .hero p{font-size:14.5px;line-height:1.55;margin:10px 0 14px}
+  .btns{gap:10px}
+  .btn{padding:12px 20px;font-size:14px;border-radius:11px}
+  .heroimg img{border-radius:16px}
+  .heroline{font-size:.8em;margin-top:4px}
+  .stats{margin-top:22px;gap:10px}
+  .stat{padding:13px;border-radius:15px}
+  .stat b{font-size:22px}
+  .herostrip{margin-top:14px;gap:8px}
+  .herostrip img{width:106px;height:76px;border-radius:12px}
+}
 </style>
 <meta name="description" content="DS Tech Studio: website design, video editing, IoT projects and digital solutions. Get your professional website built at an affordable price.">
 <meta property="og:title" content="DS Tech Studio | Digital Solutions">
@@ -710,7 +729,7 @@ html:not(.dsapp) #dsLoader,html:not(.dsapp) #dsBar{display:none!important}
   </div>
 </div></section>
 
-<footer>DS Tech Studio &middot; <b>Digital Solutions</b><br>Web &middot; Media &middot; Design &middot; Automation &middot; IoT Projects<br><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAACQ0lEQVR4nO3bQW7EIAwFUEssciyOlhwtx2KBhhbMN86M1MbTzu6jqK0yfl192YFoROJrb1hFZGuH3awiaX5yimQre5CQBElB2EqvPLZ++4Dtqvbfuc6yTEISJ/vI5D5i2etHLJVkzWQd18gqCclfiMWyt8GEYq0kIfkPMhugXqh5tiQkcaLLisUe4dD65IeJTELyK2lYZakZS39ZGQlJkDyvbcxWQSbTuF6qSEjuk90y2S7rsKlanR03SUhipMzdwbpw09aJ8fpt24OE5B3SDFr9CKQeqdl49bEkIblJbKoemK1G+kqoTCucJCQhso+8aeWCOl7TevF0qhUSkrdIwSmHNkD/r7S4IsMJu1cSkttE/GObHa+5bYJWzsGqP0lIQkTQ9Jzt3a+6yrFyXROZhCRAtvnefD68+U2ovQ5AA1xJJiH5JNnbSu8hrnmaSq4eQ5yE5D5Zu4mywjm7pZ301hVOSzIJyV1yzWSzlArKxJ3FPQ1xEpKbBGmc7Q7rVFVfJjIJSYRovcg1mdhZWFm+TmQSkgApl9kqpnx0tfW5l1wkJCGiTe8Ylao6x2NbQ2XGTRKSMGlu2YkcOl52H/Y7DxKSGPHL7IxoWxtSsW0pCUmQWJnuFMQ6G/ae2f628UpCEiI42djdZqEr2xc0N2rr85dZSEjukB2Z9BFdO1A8yE1IQvI3cmyrB8rrbtRvE0hI3iBavK0Qij25oROeJCRxomvG0g7Z3PObjCF7pnXcQUISIA0L+fTHHeJO1awNkpB8msTXF6lEYEGSAuAXAAAAAElFTkSuQmCC" alt="Scan to download the DS Tech Studio app" style="width:140px;height:140px;border-radius:14px;background:#fff;padding:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:block;margin:12px auto 8px"><a href="https://huggingface.co/spaces/dstechstudio/site/resolve/main/DStechStudio-v1.5c.zip?download=true" id="dlApk" style="color:#c8232f;font-weight:700;text-decoration:none">Download App (Android)</a><br><span style="font-size:12px;color:#cfd8e3">Scan the QR to download the app</span></footer>
+<footer>DS Tech Studio &middot; <b>Digital Solutions</b><br>Web &middot; Media &middot; Design &middot; Automation &middot; IoT Projects<br><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAACQ0lEQVR4nO3bQW7EIAwFUEssciyOlhwtx2KBhhbMN86M1MbTzu6jqK0yfl192YFoROJrb1hFZGuH3awiaX5yimQre5CQBElB2EqvPLZ++4Dtqvbfuc6yTEISJ/vI5D5i2etHLJVkzWQd18gqCclfiMWyt8GEYq0kIfkPMhugXqh5tiQkcaLLisUe4dD65IeJTELyK2lYZakZS39ZGQlJkDyvbcxWQSbTuF6qSEjuk90y2S7rsKlanR03SUhipMzdwbpw09aJ8fpt24OE5B3SDFr9CKQeqdl49bEkIblJbKoemK1G+kqoTCucJCQhso+8aeWCOl7TevF0qhUSkrdIwSmHNkD/r7S4IsMJu1cSkttE/GObHa+5bYJWzsGqP0lIQkTQ9Jzt3a+6yrFyXROZhCRAtvnefD68+U2ovQ5AA1xJJiH5JNnbSu8hrnmaSq4eQ5yE5D5Zu4mywjm7pZ301hVOSzIJyV1yzWSzlArKxJ3FPQ1xEpKbBGmc7Q7rVFVfJjIJSYRovcg1mdhZWFm+TmQSkgApl9kqpnx0tfW5l1wkJCGiTe8Ylao6x2NbQ2XGTRKSMGlu2YkcOl52H/Y7DxKSGPHL7IxoWxtSsW0pCUmQWJnuFMQ6G/ae2f628UpCEiI42djdZqEr2xc0N2rr85dZSEjukB2Z9BFdO1A8yE1IQvI3cmyrB8rrbtRvE0hI3iBavK0Qij25oROeJCRxomvG0g7Z3PObjCF7pnXcQUISIA0L+fTHHeJO1awNkpB8msTXF6lEYEGSAuAXAAAAAElFTkSuQmCC" alt="Scan to download the DS Tech Studio app" style="width:140px;height:140px;border-radius:14px;background:#fff;padding:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:block;margin:12px auto 8px"><a href="https://huggingface.co/spaces/dstechstudio/site/resolve/main/DStechStudio-v1.5d.zip?download=true" id="dlApk" style="color:#c8232f;font-weight:700;text-decoration:none">Download App (Android)</a><br><span style="font-size:12px;color:#cfd8e3">Scan the QR to download the app</span></footer>
 </main>
 
 <script>
@@ -1235,7 +1254,7 @@ $("ptGateBtn").onclick=function(){pendAction=null;openGate({title:"Login Require
 $("dlApk").addEventListener("click",function(e){if(!authed()){e.preventDefault();pendAction=null;openGate({title:"Login Required",sub:"Please log in to download the app"});}});
 $("gateClose").onclick=function(){$("gate").style.display="none";$("gate").classList.remove("open");pendAction=null;};
 $("appX").onclick=function(){$("appPop").style.display="none";};
-$("appGo").onclick=function(){if(authed()){location.href="https://huggingface.co/spaces/dstechstudio/site/resolve/main/DStechStudio-v1.5c.zip?download=true";}else{pendAction=null;openGate({title:"Login Required",sub:"Please log in to download the app"});}};
+$("appGo").onclick=function(){if(authed()){location.href="https://huggingface.co/spaces/dstechstudio/site/resolve/main/DStechStudio-v1.5d.zip?download=true";}else{pendAction=null;openGate({title:"Login Required",sub:"Please log in to download the app"});}};
   /* Guest gate: any click on buttons/links/images asks to login first */
   (function(){
     document.addEventListener("click",function(e){
