@@ -381,6 +381,12 @@ html:not(.dsapp) #dsLoader,html:not(.dsapp) #dsBar{display:none!important}
 /* copylock */
 *{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+html,body{overflow-x:clip}
+*{min-width:0}
+img{max-width:100%;height:auto}
+.herostrip{flex-wrap:wrap}
+.herostrip img{width:min(134px,27vw);aspect-ratio:134/94}
+@media(max-width:880px){.heroline{font-size:.5em;letter-spacing:.2px}.badgestrip{gap:8px}}
 </style>
 <meta name="description" content="DS Tech Studio: website design, video editing, IoT projects and digital solutions. Get your professional website built at an affordable price.">
 <meta property="og:title" content="DS Tech Studio | Digital Solutions">
@@ -583,6 +589,13 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
   <div class="kicker rv">Why Choose Us</div>
   <h2 class="sec-h">Built On Quality, <span class="gradtxt">Trust &amp; Speed</span></h2>
   <div class="whygrid" id="whygrid"></div>
+</div></section>
+
+<!-- STORY -->
+<section class="sec" id="story"><div class="secin">
+  <div class="kicker rv">Our Story</div>
+  <h2 class="sec-h">Small Town, <span class="gradtxt">Big Ambition</span></h2>
+  <p class="sec-p rv">DS Tech Studio began in Siswa Bazar, a small town in Uttar Pradesh, with one belief: world-class websites, apps and automation should not be a big-city privilege. Founded by Divyansh Singh with Sanni, the studio has delivered 120+ projects across websites, video editing, branding and smart IoT automation. Our Smart Electric Protection System (SEPS) was featured by News18 in August 2026 as &quot;PowerShield Pro&quot;. Every project ships on time, priced honestly, with free after-support in Hindi and English.</p>
 </div></section>
 
 <!-- PROCESS -->
@@ -1125,7 +1138,7 @@ var gn=document.querySelector('#gate .gnote');if(gn)gn.textContent='BUILD \u00b7
 <div id="plPop"><div class="plCard" id="plCard"><button class="plX" id="plX" aria-label="Close">&#215;</button><img src="imagelab-popup.webp" alt="Divyansh ImageLab - Photo Editing and Image Tools" draggable="false"></div></div>
 <div id="mpPop"><div class="mpCard" id="mpCard"><a href="model-papers.html" target="_blank" rel="noopener" aria-label="Open UP Board Model Papers"><img src="modelpaper-popup.png?v=2" alt="UP Board Model Papers Class 10 and 12 - Previous 5 years papers and latest 2027 model paper, English and Hindi medium, free download" draggable="false"></a><button class="mpX" id="mpX" aria-label="Close" type="button">&#215;</button></div></div>
 <script>
-function showImageLabPop(){var p=document.getElementById("plPop");if(p){p.style.display="flex";}}
+function showImageLabPop(){var p=document.getElementById("plPop");if(!p)return;var im=p.querySelector("img");var go=function(){var m=document.getElementById("mpPop");if(m&&m.style.display==="flex"){setTimeout(go,1500);return;}p.style.display="flex";};if(!im){go();return;}if(im.complete&&im.naturalWidth>0){go();return;}im.addEventListener("load",go);setTimeout(function(){if(im.complete&&im.naturalWidth>0)go();},6000);}
 (function(){var p=document.getElementById("plPop");if(!p)return;
  document.getElementById("plX").addEventListener("click",function(e){e.stopPropagation();p.style.display="none";});
  p.addEventListener("click",function(e){if(e.target===p)p.style.display="none";});
@@ -1284,7 +1297,7 @@ $("appGo").onclick=function(){if(authed()){location.href="https://schoolbidsm-co
     }).catch(function(){});
   })();
 var APP_POPUP_TIMES=["09:00","14:00","19:00"];
-(function(){if(!APP_POPUP_TIMES.length)return;var now=new Date(),key="appPop"+now.toDateString();var mins=now.getHours()*60+now.getMinutes();var win=null;APP_POPUP_TIMES.forEach(function(t){var q=t.split(":"),m=(+q[0])*60+(+q[1]);if(mins>=m&&mins<m+60)win=t;});if(!win)return;var shown=[];try{shown=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}if(shown.indexOf(win)>=0)return;shown.push(win);try{localStorage.setItem(key,JSON.stringify(shown))}catch(e){}showImageLabPop();})();
+(function(){var key="appPop"+(new Date().toDateString());try{if(localStorage.getItem(key))return;}catch(e){}try{localStorage.setItem(key,"1")}catch(e){}showImageLabPop();})();
 (function(){var p=document.getElementById("mpPop");if(!p)return;var im=p.querySelector("img"),shown=false;var mk="mpPop"+(new Date().toDateString());try{if(localStorage.getItem(mk))return;}catch(e){}function mpShow(){if(shown)return;shown=true;p.style.display="flex";try{localStorage.setItem(mk,"1")}catch(e){}}
 function arm(){if(!im){mpShow();return;}if(im.complete&&im.naturalWidth>0){mpShow();return;}im.addEventListener("load",mpShow);setTimeout(function(){if(im.complete&&im.naturalWidth>0)mpShow();},6000);}
 arm();
