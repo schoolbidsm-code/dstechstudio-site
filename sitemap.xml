@@ -5,4 +5,5 @@
   <url><loc>https://dstechstudio.vercel.app/#pricing</loc><priority>0.7</priority></url>
   <url><loc>https://dstechstudio.vercel.app/#phototools</loc><priority>0.7</priority></url>
   <url><loc>https://dstechstudio.vercel.app/#request</loc><priority>0.8</priority></url>
+  <url><loc>https://dstechstudio.vercel.app/model-papers.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
 </urlset>
