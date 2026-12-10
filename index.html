@@ -1298,7 +1298,7 @@ $("appGo").onclick=function(){if(authed()){location.href="https://schoolbidsm-co
   })();
 var APP_POPUP_TIMES=["09:00","14:00","19:00"];
 (function(){var key="appPop"+(new Date().toDateString());try{if(localStorage.getItem(key))return;}catch(e){}try{localStorage.setItem(key,"1")}catch(e){}showImageLabPop();})();
-(function(){var p=document.getElementById("mpPop");if(!p)return;var im=p.querySelector("img"),shown=false;var mk="mpPop"+(new Date().toDateString());try{if(localStorage.getItem(mk))return;}catch(e){}function mpShow(){if(shown)return;shown=true;p.style.display="flex";try{localStorage.setItem(mk,"1")}catch(e){}}
+(function(){var p=document.getElementById("mpPop");if(!p)return;var im=p.querySelector("img"),shown=false;function mpShow(){if(shown)return;shown=true;p.style.display="flex";}
 function arm(){if(!im){mpShow();return;}if(im.complete&&im.naturalWidth>0){mpShow();return;}im.addEventListener("load",mpShow);setTimeout(function(){if(im.complete&&im.naturalWidth>0)mpShow();},6000);}
 arm();
 document.getElementById("mpX").addEventListener("click",function(e){e.stopPropagation();e.preventDefault();p.style.display="none";});
