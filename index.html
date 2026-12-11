@@ -1135,7 +1135,7 @@ var gn=document.querySelector('#gate .gnote');if(gn)gn.textContent='BUILD \u00b7
 @media(max-width:640px){#mpPop .mpX{width:38px;height:38px;font-size:18px;top:6px;right:6px}}
 </style>
 <div id="plPop"><div class="plCard" id="plCard"><button class="plX" id="plX" aria-label="Close">&#215;</button><img src="imagelab-popup.webp" alt="Divyansh ImageLab - Photo Editing and Image Tools" draggable="false"></div></div>
-<div id="mpPop"><div class="mpCard" id="mpCard"><a href="model-papers.html" target="_blank" rel="noopener" aria-label="Open UP Board Model Papers"><img src="modelpaper-popup.png?v=2" alt="UP Board Model Papers Class 10 and 12 - Previous 5 years papers and latest 2027 model paper, English and Hindi medium, free download" draggable="false"></a><button class="mpX" id="mpX" aria-label="Close" type="button">&#215;</button></div></div>
+<div id="mpPop"><div class="mpCard" id="mpCard"><a href="model-papers.html" target="_blank" rel="noopener" aria-label="Open UP Board Model Papers"><img src="modelpaper-popup.webp" alt="UP Board Model Papers Class 10 and 12 - Previous 5 years papers and latest 2027 model paper, English and Hindi medium, free download" draggable="false"></a><button class="mpX" id="mpX" aria-label="Close" type="button">&#215;</button></div></div>
 <script>
 function showImageLabPop(){var p=document.getElementById("plPop");if(!p)return;var im=p.querySelector("img");var go=function(){var m=document.getElementById("mpPop");if(m&&m.style.display==="flex"){setTimeout(go,1500);return;}p.style.display="flex";};if(!im){go();return;}if(im.complete&&im.naturalWidth>0){go();return;}im.addEventListener("load",go);setTimeout(function(){if(im.complete&&im.naturalWidth>0)go();},6000);}
 (function(){var p=document.getElementById("plPop");if(!p)return;
@@ -1296,11 +1296,13 @@ $("appGo").onclick=function(){if(authed()){location.href="https://schoolbidsm-co
     }).catch(function(){});
   })();
 var APP_POPUP_TIMES=["09:00","14:00","19:00"];
-(function(){var key="appPop"+(new Date().toDateString());try{if(localStorage.getItem(key))return;}catch(e){}try{localStorage.setItem(key,"1")}catch(e){}showImageLabPop();})();
-(function(){var p=document.getElementById("mpPop");if(!p)return;var im=p.querySelector("img"),shown=false;function mpShow(){if(shown)return;shown=true;p.style.display="flex";}
-function arm(){if(!im){mpShow();return;}if(im.complete&&im.naturalWidth>0){mpShow();return;}im.addEventListener("load",mpShow);setTimeout(function(){if(im.complete&&im.naturalWidth>0)mpShow();},6000);}
+(function(){var key="appPop"+(new Date().toDateString());var has=false;try{has=!!localStorage.getItem(key);}catch(e){}window.__plPending=function(){if(has)return;has=true;try{localStorage.setItem(key,"1")}catch(e){}setTimeout(showImageLabPop,800);};if(!document.getElementById("mpPop"))window.__plPending();})();
+(function(){var p=document.getElementById("mpPop");if(!p)return;var im=p.querySelector("img"),shown=false,fin=false;function mpShow(){if(shown||fin)return;shown=true;p.style.display="flex";}
+function mpDone(){if(fin)return;fin=true;if(window.__plPending)window.__plPending();}
+function arm(){if(!im){mpShow();return;}if(im.complete&&im.naturalWidth>0){mpShow();return;}im.addEventListener("load",mpShow);im.addEventListener("error",mpDone);setTimeout(function(){if(!shown)mpDone();},15000);}
 arm();
-document.getElementById("mpX").addEventListener("click",function(e){e.stopPropagation();e.preventDefault();p.style.display="none";});
+document.getElementById("mpX").addEventListener("click",function(e){e.stopPropagation();e.preventDefault();p.style.display="none";mpDone();});
+var mc=document.getElementById("mpCard");if(mc)mc.addEventListener("click",function(){p.style.display="none";mpDone();});
 })();
 })();
 </script>
